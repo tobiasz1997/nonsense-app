@@ -1,4 +1,12 @@
 {
+	"weather": {
+		"title": "Weather",
+		"description": "Drag the map and use the + and − buttons or pinch to zoom.",
+		"mapLabel": "Interactive map of Poland",
+		"zoomIn": "Zoom in",
+		"zoomOut": "Zoom out",
+		"mapError": "Some map tiles could not be loaded. Check your internet connection and try moving the map."
+	},
 	"economicIndicators": {
 		"title": "Polish economy",
 		"inflation": "CPI inflation",
@@ -92,7 +100,8 @@
 		"blackjack": "Blackjack",
 		"schedule": "Schedule",
 		"pickerWheel": "Picker Wheel",
-		"notes": "Notes"
+		"notes": "Notes",
+		"weather": "Weather"
 	},
 	"auth": {
 		"title": "Sign in",

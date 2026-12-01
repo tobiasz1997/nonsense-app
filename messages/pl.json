@@ -1,4 +1,12 @@
 {
+	"weather": {
+		"title": "Pogoda",
+		"description": "Przesuwaj mapę i użyj przycisków + i − lub gestu szczypania, aby zmienić przybliżenie.",
+		"mapLabel": "Interaktywna mapa Polski",
+		"zoomIn": "Przybliż",
+		"zoomOut": "Oddal",
+		"mapError": "Nie udało się pobrać części mapy. Sprawdź połączenie z internetem i spróbuj przesunąć mapę."
+	},
 	"economicIndicators": {
 		"title": "Gospodarka Polski",
 		"inflation": "Inflacja CPI",
@@ -92,7 +100,8 @@
 		"blackjack": "Blackjack",
 		"schedule": "Harmonogram",
 		"pickerWheel": "Koło losujące",
-		"notes": "Notatki"
+		"notes": "Notatki",
+		"weather": "Pogoda"
 	},
 	"auth": {
 		"title": "Logowanie",

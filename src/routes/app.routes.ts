@@ -36,5 +36,9 @@ export const appRoutes = {
 	notes: {
 		title: 'notes',
 		path: '/notes'
+	} as RouteType,
+	weather: {
+		title: 'weather',
+		path: '/weather'
 	} as RouteType
 };

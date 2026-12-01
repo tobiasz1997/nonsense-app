@@ -13,7 +13,8 @@ import {
 	HomeIcon,
 	PuzzlePieceIcon,
 	UserIcon,
-	TrophyIcon
+	TrophyIcon,
+	CloudIcon
 } from '@heroicons/react/24/outline';
 import useActivePage from '@hooks/useActivePage';
 import { NavLinksType } from '@interfaces/navLinksType';
@@ -119,6 +120,10 @@ const navLinks: NavLinksType = [
 	{
 		...appRoutes.notes,
 		icon: <DocumentTextIcon />
+	},
+	{
+		...appRoutes.weather,
+		icon: <CloudIcon />
 	}
 ];
 
