@@ -6,8 +6,8 @@ const WIDGET_SCRIPT_URL =
 	'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js';
 const SYMBOLS = {
 	global: [
-		{ s: 'NASDAQ:ANT', d: 'Anthropic' },
 		{ s: 'NASDAQ:NVDA', d: 'NVIDIA' },
+		{ s: 'NASDAQ:ANT', d: 'Anthropic' },
 		{ s: 'NASDAQ:MSFT', d: 'Microsoft' },
 		{ s: 'NASDAQ:META', d: 'Meta' },
 		{ s: 'NASDAQ:GOOGL', d: 'Alphabet (A)' }
