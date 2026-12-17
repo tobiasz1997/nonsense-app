@@ -113,16 +113,6 @@ const WeatherPage: AppPage = () => {
 					dates={selectedDates}
 					cities={cities}
 				/>
-				{profile === 'mountainsWeekend' && (
-					<p className="text-sm">
-						{t('weekendMapHint', {
-							day: format.dateTime(new Date(`${selectedDate}T12:00:00Z`), {
-								weekday: 'long',
-								timeZone: 'Europe/Warsaw'
-							})
-						})}
-					</p>
-				)}
 				<p className="text-sm">
 					{t('source')}{' '}
 					<a

@@ -12,7 +12,6 @@
 		"mountainsToday": "Mountains — today",
 		"weekend": "Mountains — nearest weekend",
 		"nextWeekend": "Mountains — next weekend",
-		"weekendMapHint": "On the map: {day}. City popups show all days of the selected weekend.",
 		"loading": "Loading forecast…",
 		"forecastError": "Could not load the weather forecast. Please try again.",
 		"refreshError": "Could not refresh the forecast. Showing the last available data.",

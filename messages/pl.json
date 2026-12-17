@@ -12,7 +12,6 @@
 		"mountainsToday": "Góry — dzisiaj",
 		"weekend": "Góry — najbliższy weekend",
 		"nextWeekend": "Góry — następny weekend",
-		"weekendMapHint": "Na mapie: {day}. W dymku znajdziesz prognozę dla wszystkich dni wybranego weekendu.",
 		"loading": "Ładowanie prognozy…",
 		"forecastError": "Nie udało się pobrać prognozy pogody. Spróbuj ponownie.",
 		"refreshError": "Nie udało się odświeżyć prognozy. Pokazujemy ostatnie dostępne dane.",
