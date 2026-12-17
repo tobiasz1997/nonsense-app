@@ -1,3 +1,5 @@
+import type { WeatherProfile } from '@components/features/Weather/weatherCities.const';
+import { WEATHER_PROFILES } from '@components/features/Weather/weatherCities.const';
 import { getWeatherDate } from '@components/features/Weather/weatherHelpers';
 import { fetcher } from '@utils/fetcher';
 import { useEffect, useState } from 'react';
@@ -44,5 +46,3 @@ export const useWeatherForecast = (profile: WeatherProfile = 'cities') => {
 
 	return { ...forecast, date };
 };
-import type { WeatherProfile } from '@components/features/Weather/weatherCities.const';
-import { WEATHER_PROFILES } from '@components/features/Weather/weatherCities.const';
