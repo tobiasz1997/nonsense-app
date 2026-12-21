@@ -1,8 +1,9 @@
 import type { FinanceState } from '@store/slices/finances.slice';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormCheckbox from '@components/ui/FormCheckbox';
 import FormInput from '@components/ui/FormInput';
 import FormTextarea from '@components/ui/FormTextarea';
+import Header from '@components/ui/Header';
 import {
 	decryptWallet,
 	importPassword,
@@ -111,7 +112,7 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 			onSubmit={(event) => handleSubmit(submit)(event)}
 			className="space-y-4"
 		>
-			<h2 className="pr-10 text-2xl font-bold">{t(mode)}</h2>
+			<Header as="h2" title={t(mode)} className="pr-10" />
 			{mode === 'create' && (
 				<FormInput
 					type="month"

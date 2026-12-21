@@ -1,5 +1,5 @@
 import type { FinanceCategory, FinanceTransaction } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import FormSelect from '@components/ui/FormSelect';
 import { useFormatter, useTranslations } from 'next-intl';

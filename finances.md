@@ -193,7 +193,7 @@ Miesiąc rozliczenia jest niezależny od daty utworzenia wpisu.
 
 ```ts
 type Period = string;
-type Grosze = number;
+type Money = number;
 type CategoryType = 'income' | 'businessExpense' | 'expense' | 'investment';
 type TransactionType = CategoryType | 'investmentWithdrawal' | 'adjustment';
 
@@ -228,19 +228,19 @@ type FinanceCategory = {
   archived: boolean;
 };
 
-type OpeningInvestment = CategoryRef & { id: string; amount: Grosze };
+type OpeningInvestment = CategoryRef & { id: string; amount: Money };
 type OpeningBalance = {
   startPeriod: Period;
-  cash: Grosze;
+  cash: Money;
   investments: OpeningInvestment[];
 };
 
 type Entry = CategoryRef & {
-  amount: Grosze;
+  amount: Money;
   comment: string | null;
 } & (
   | { type: CategoryType }
-  | { type: 'investmentWithdrawal'; withdrawnCapital: Grosze }
+  | { type: 'investmentWithdrawal'; withdrawnCapital: Money }
 );
 
 type FinanceTransaction = {
@@ -255,7 +255,7 @@ type FinanceTransaction = {
     })
   | {
       type: 'adjustment';
-      amount: Grosze;
+      amount: Money;
       comment: string | null;
       status: 'completed';
       recurringTransactionId: null;

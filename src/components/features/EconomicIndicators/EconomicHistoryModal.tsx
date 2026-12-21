@@ -4,6 +4,7 @@ import type {
 	EconomicPoint
 } from '@api/gus.api';
 import EconomicHistoryChart from '@components/features/EconomicIndicators/EconomicHistoryChart';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { useTranslations } from 'next-intl';
@@ -70,9 +71,11 @@ const EconomicHistoryModal = ({ indicator, mode, history, onClose }: Props) => {
 						node?.focus();
 					}}
 				>
-					<h2 className="pr-8 text-xl font-bold text-orange sm:text-3xl">
-						{t('historyTitle', { name: t(indicator) })}
-					</h2>
+					<Header
+						as="h2"
+						title={t('historyTitle', { name: t(indicator) })}
+						className="pr-8"
+					/>
 					<p className="my-3 text-sm text-green-dark dark:text-pistachio">
 						{t('historyPeriod')} · {modeLabel}
 					</p>

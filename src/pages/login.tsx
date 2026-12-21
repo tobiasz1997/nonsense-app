@@ -1,5 +1,7 @@
 import type { GetServerSideProps } from 'next';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import { AppPage } from '@interfaces/appPage';
 import { appRoutes } from '@routes/app.routes';
 import {
@@ -35,8 +37,8 @@ const LoginPage: AppPage<Props> = ({ configured, error, callbackUrl }) => {
 
 	return (
 		<div className="na-p-page space-y-5">
-			<h1 className="na-title">{t('title')}</h1>
-			<section className="space-y-5 rounded-xl bg-pistachio p-5 shadow-xl dark:text-pistachio dark:bg-zinc-500 text-green-dark flex flex-col items-center">
+			<Header title={t('title')} />
+			<CustomBox className="flex flex-col items-center space-y-5 text-green-dark dark:text-pistachio">
 				<p className="text-2xl font-bold">{t('description')}</p>
 				{!configured && <output className="block">{t('notConfigured')}</output>}
 				{(error || hasError) && (
@@ -58,7 +60,7 @@ const LoginPage: AppPage<Props> = ({ configured, error, callbackUrl }) => {
 				>
 					{t('backHome')}
 				</Button>
-			</section>
+			</CustomBox>
 		</div>
 	);
 };

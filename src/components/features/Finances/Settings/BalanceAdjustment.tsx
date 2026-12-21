@@ -1,5 +1,5 @@
 import type { FinanceData } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';

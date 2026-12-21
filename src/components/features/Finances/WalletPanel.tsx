@@ -1,5 +1,6 @@
 import type { FinanceState } from '@store/slices/finances.slice';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { WalletError } from '@crypto/financeCrypto';
@@ -188,7 +189,7 @@ export const WalletPanel = ({
 							{mode && <WalletForm mode={mode} onClose={handleDismiss} />}
 							{backup && (
 								<div className="space-y-4">
-									<h2 className="pr-10 text-2xl font-bold">{t('export')}</h2>
+									<Header as="h2" title={t('export')} className="pr-10" />
 									<p>{t('exportHint')}</p>
 									<textarea
 										readOnly

@@ -10,7 +10,8 @@ import ScheduleForm from '@components/features/Schedule/ScheduleForm';
 import { generateFileName } from '@components/features/Schedule/scheduleHelpers';
 import SchedulePDF from '@components/features/Schedule/SchedulePDF';
 import { workingDaysGenerator } from '@components/features/Schedule/workingDaysGenerator';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import Header from '@components/ui/Header';
 import Loader from '@components/ui/Loader';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
@@ -116,7 +117,7 @@ const SchedulePage: AppPage = () => {
 	return (
 		<>
 			<div className="na-p-page space-y-5">
-				<h1 className="na-title">{t('nav.schedule')}</h1>
+				<Header title={t('nav.schedule')} />
 
 				<ScheduleForm
 					onSubmit={(payload) =>

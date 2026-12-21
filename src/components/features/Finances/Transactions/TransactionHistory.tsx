@@ -1,5 +1,6 @@
 import type { FinanceData, FinanceTransaction } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import Pagination from '@components/ui/Pagination';
@@ -131,9 +132,10 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 				}}
 			/>
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h3 className="font-bold">
-					{t('transactions.count', { count: items.length })}
-				</h3>
+				<Header
+					as="h3"
+					title={t('transactions.count', { count: items.length })}
+				/>
 				{wallet.settings.hideAmounts && (
 					<Button
 						className="max-w-max"
@@ -242,12 +244,14 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 				<Modal>
 					<ModalBox onClose={() => setDeleting(null)}>
 						<div className="space-y-3 text-green-dark dark:text-white">
-							<h3 className="pr-10 font-bold">
-								{t('transactions.confirmDelete', {
+							<Header
+								as="h3"
+								title={t('transactions.confirmDelete', {
 									period: deleting.period,
 									amount: money(deleting.amount)
 								})}
-							</h3>
+								className="pr-10"
+							/>
 							{[false, true].map((following) => (
 								<Button
 									key={String(following)}
@@ -273,9 +277,11 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 				<Modal>
 					<ModalBox onClose={() => setEditing(null)}>
 						<div className="max-h-[80dvh] space-y-4 overflow-auto p-1 text-green-dark dark:text-white">
-							<h3 className="pr-10 text-xl font-bold">
-								{t('transactions.edit')}
-							</h3>
+							<Header
+								as="h3"
+								title={t('transactions.edit')}
+								className="pr-10"
+							/>
 							<TransactionForm
 								wallet={wallet}
 								original={editing}

@@ -2,7 +2,9 @@ import type { EconomicIndicator, EconomicMode } from '@api/gus.api';
 import { useGetEconomicHistory } from '@api/gus.api';
 import EconomicHistoryModal from '@components/features/EconomicIndicators/EconomicHistoryModal';
 import { useEconomicFormatter } from '@components/features/EconomicIndicators/useEconomicFormatter';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import Loader from '@components/ui/Loader';
 import { ArrowsRightLeftIcon, ChartBarIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
@@ -24,28 +26,33 @@ const EconomicIndicatorCard = ({ indicator }: Props) => {
 		mode === 'previous' ? t('year') : t(`${indicator}Previous`);
 
 	return (
-		<article className="relative flex min-h-48 flex-col gap-3 rounded-2xl bg-pistachio p-5 text-green-dark shadow-xl dark:bg-zinc-500 dark:text-pistachio">
-			<div className="absolute right-3 top-3 flex gap-2">
-				<Button
-					type="button"
-					size="small"
-					icon={<ChartBarIcon />}
-					aria-label={t('openHistory', { name: t(indicator) })}
-					aria-haspopup="dialog"
-					disabled={!history.length}
-					onClick={() => setIsHistoryOpen(true)}
-				/>
-				<Button
-					type="button"
-					size="small"
-					icon={<ArrowsRightLeftIcon />}
-					aria-label={t('switchMode', { mode: nextModeLabel })}
-					onClick={() =>
-						setMode((current) => (current === 'previous' ? 'year' : 'previous'))
-					}
-				/>
-			</div>
-			<h3 className="pr-24 font-bold">{t(indicator)}</h3>
+		<CustomBox
+			className="flex min-h-48 flex-col gap-3 rounded-2xl! text-green-dark dark:text-pistachio"
+			header={
+				<Header as="h3" title={t(indicator)}>
+					<Button
+						type="button"
+						size="small"
+						icon={<ChartBarIcon />}
+						aria-label={t('openHistory', { name: t(indicator) })}
+						aria-haspopup="dialog"
+						disabled={!history.length}
+						onClick={() => setIsHistoryOpen(true)}
+					/>
+					<Button
+						type="button"
+						size="small"
+						icon={<ArrowsRightLeftIcon />}
+						aria-label={t('switchMode', { mode: nextModeLabel })}
+						onClick={() =>
+							setMode((current) =>
+								current === 'previous' ? 'year' : 'previous'
+							)
+						}
+					/>
+				</Header>
+			}
+		>
 			{latest && value !== null && value !== undefined ? (
 				<>
 					<p className="text-2xl font-bold tabular-nums" aria-live="polite">
@@ -91,7 +98,7 @@ const EconomicIndicatorCard = ({ indicator }: Props) => {
 					onClose={() => setIsHistoryOpen(false)}
 				/>
 			)}
-		</article>
+		</CustomBox>
 	);
 };
 

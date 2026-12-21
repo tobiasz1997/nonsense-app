@@ -3,7 +3,7 @@ import type {
 	FinanceCategory,
 	FinanceData
 } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import {
 	ArrowUpIcon,
 	ArrowDownIcon,

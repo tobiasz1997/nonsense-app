@@ -1,8 +1,8 @@
 import StringOptions from '@components/features/Generators/Filters/StringOptions';
-import Button from '@components/ui/Button';
-import CopyButton from '@components/ui/CopyButton';
+import { Button, CopyButton } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
+import Header from '@components/ui/Header';
 import TypewriterText from '@components/ui/TypewriterText';
 import { useAppSelector } from '@store/store';
 import { generateString } from '@utils/generators/stringGenerate';
@@ -26,7 +26,7 @@ const StringGenerator: FC = () => {
 	};
 
 	return (
-		<CustomBox title={t('generators.stringTitle')}>
+		<CustomBox header={<Header as="h2" title={t('generators.stringTitle')} />}>
 			<div className="grid gap-5 sm:grid-cols-2">
 				<p
 					className={cx('na-generate-result line-clamp-20', {

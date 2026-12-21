@@ -1,7 +1,7 @@
 import GameResultPanel from '@components/features/Blackjack/GameResultPanel';
 import GameStatsPanel from '@components/features/Blackjack/GameStatsPanel';
 import PlayerStatsPanel from '@components/features/Blackjack/PlayerStatsPanel';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { useTranslations } from 'next-intl';

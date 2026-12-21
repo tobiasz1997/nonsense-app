@@ -1,5 +1,5 @@
 import OptionsManager from '@components/features/PickerWheel/OptionsManager';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import { CubeIcon, XCircleIcon } from '@heroicons/react/24/outline';
 import { WheelOption } from '@interfaces/wheelOption';
 import { clearWinner, shuffleOptions } from '@store/slices/pickerWheel.slice';

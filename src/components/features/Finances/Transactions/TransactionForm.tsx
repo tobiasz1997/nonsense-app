@@ -4,7 +4,7 @@ import type {
 	FinanceTransaction,
 	RecurringTransaction
 } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import FormSelect from '@components/ui/FormSelect';
 import { PlusIcon } from '@heroicons/react/24/outline';

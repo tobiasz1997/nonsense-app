@@ -1,5 +1,6 @@
 import type { FinanceData, RecurringTransaction } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import {
@@ -150,9 +151,11 @@ export const RecurringList = ({ wallet, canEdit }: Props) => {
 				<Modal>
 					<ModalBox onClose={() => setEditor(undefined)}>
 						<div className="max-h-[80dvh] space-y-4 overflow-auto p-1 text-green-dark dark:text-white">
-							<h3 className="pr-10 text-xl font-bold">
-								{t(editor ? 'recurring.edit' : 'recurring.add')}
-							</h3>
+							<Header
+								as="h3"
+								title={t(editor ? 'recurring.edit' : 'recurring.add')}
+								className="pr-10"
+							/>
 							<TransactionForm
 								wallet={wallet}
 								series={editor}

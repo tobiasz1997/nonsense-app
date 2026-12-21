@@ -1,3 +1,5 @@
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import { useThemeContext } from '@providers/ThemeProvider';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
@@ -103,10 +105,8 @@ const TradingViewSection = () => {
 			className="w-full space-y-4 text-green-dark dark:text-pistachio"
 			aria-label={t('title')}
 		>
-			<h2 className="text-xl font-bold text-orange sm:text-3xl">
-				{t('title')}
-			</h2>
-			<div className="overflow-hidden rounded-2xl bg-pistachio p-3 shadow-xl dark:bg-zinc-800 sm:p-5">
+			<Header as="h2" title={t('title')} />
+			<CustomBox className="overflow-hidden rounded-2xl! max-sm:p-3 dark:bg-zinc-800!">
 				<div className="relative">
 					{status === 'loading' && (
 						<output className="absolute inset-0 flex items-center justify-center">
@@ -150,7 +150,7 @@ const TradingViewSection = () => {
 						{t('attribution')}
 					</a>
 				</div>
-			</div>
+			</CustomBox>
 		</section>
 	);
 };

@@ -1,9 +1,10 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
 import FormInput from '@components/ui/FormInput';
 import FormSelect from '@components/ui/FormSelect';
 import FormTextarea from '@components/ui/FormTextarea';
+import Header from '@components/ui/Header';
 import { IScheduleForm, IScheduleStorage } from '@interfaces/scheduleType';
 import { monthsList } from '@utils/lists/months-list';
 import { yearsLists } from '@utils/lists/years-lists';
@@ -86,7 +87,7 @@ const ScheduleForm: FC<Props> = (props) => {
 	};
 
 	return (
-		<CustomBox title={t('schedule.formTitle')}>
+		<CustomBox header={<Header as="h2" title={t('schedule.formTitle')} />}>
 			<form
 				noValidate
 				onSubmit={handleSubmit((data) => submit(data))}

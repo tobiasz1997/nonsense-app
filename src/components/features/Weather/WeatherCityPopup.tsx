@@ -1,5 +1,6 @@
 import type { WeatherDay } from '@api/weather.api';
 import WeatherDayDetails from '@components/features/Weather/WeatherDayDetails';
+import Header from '@components/ui/Header';
 import classNames from 'classnames';
 
 type Props = {
@@ -19,7 +20,7 @@ const WeatherCityPopup = ({ cityName, days }: Props) => {
 					: 'w-64 max-w-[calc(100vw-7rem)]'
 			)}
 		>
-			<h2 className="font-bold">{cityName}</h2>
+			<Header as="h2" title={cityName} />
 			<div
 				className={classNames(
 					'grid gap-3',

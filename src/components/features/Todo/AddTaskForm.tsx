@@ -1,4 +1,4 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import { TaskFormType } from '@interfaces/taskFormType';
 import { validateRequired } from '@utils/validators';

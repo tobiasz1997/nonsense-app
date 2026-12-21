@@ -6,7 +6,7 @@ exports[`Custom Box > should render without crashing 1`] = `
     class="space-y-5 rounded-xl bg-pistachio p-5 shadow-xl dark:bg-zinc-500"
   >
     <h2
-      class="text-xl font-bold text-orange sm:text-3xl"
+      class="font-bold wrap-anywhere text-orange text-xl sm:text-3xl"
     >
       Test Title
     </h2>

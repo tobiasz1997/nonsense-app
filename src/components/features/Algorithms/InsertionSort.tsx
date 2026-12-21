@@ -1,9 +1,10 @@
 import ArrayOfNumbersForm from '@components/features/Algorithms/Utils/ArrayOfNumbersForm';
 import InstanceValue from '@components/features/Algorithms/Utils/InstanceValue';
 import OutputValue from '@components/features/Algorithms/Utils/OutputValue';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import Divider from '@components/ui/Divider';
+import Header from '@components/ui/Header';
 import useStringHelpers from '@hooks/useStringHelpers';
 import { CalculationResultType } from '@interfaces/calculationResultType';
 import { calculateInsertionSort } from '@utils/algorithmsFunctions';
@@ -20,7 +21,7 @@ const InsertionSort: FC = () => {
 	const { convertArrayToString } = useStringHelpers();
 
 	return (
-		<CustomBox title={t('insertionSort')}>
+		<CustomBox header={<Header as="h2" title={t('insertionSort')} />}>
 			<div className="grid gap-5 sm:grid-cols-2">
 				<code className="na-code">
 					<div className="na-comment">// {t('input')}</div>

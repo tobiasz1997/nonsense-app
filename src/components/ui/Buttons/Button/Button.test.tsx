@@ -1,4 +1,4 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import { CheckIcon } from '@heroicons/react/24/solid';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';

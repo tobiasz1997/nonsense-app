@@ -1,4 +1,5 @@
 import EconomicIndicatorCard from '@components/features/EconomicIndicators/EconomicIndicatorCard';
+import Header from '@components/ui/Header';
 import { useTranslations } from 'next-intl';
 
 const EconomicIndicators = () => {
@@ -6,9 +7,7 @@ const EconomicIndicators = () => {
 
 	return (
 		<section className="w-full space-y-4" aria-label={t('title')}>
-			<h2 className="text-xl font-bold text-orange sm:text-3xl">
-				{t('title')}
-			</h2>
+			<Header as="h2" title={t('title')} />
 			<div className="grid gap-4 md:grid-cols-2">
 				<EconomicIndicatorCard indicator="inflation" />
 				<EconomicIndicatorCard indicator="gdp" />

@@ -1,5 +1,5 @@
 export type Period = string;
-export type Grosze = number;
+export type Money = number;
 export type CategoryType =
 	| 'income'
 	| 'businessExpense'
@@ -41,19 +41,19 @@ export type FinanceCategory = {
 	archived: boolean;
 };
 
-export type OpeningInvestment = CategoryRef & { id: string; amount: Grosze };
+export type OpeningInvestment = CategoryRef & { id: string; amount: Money };
 export type OpeningBalance = {
 	startPeriod: Period;
-	cash: Grosze;
+	cash: Money;
 	investments: OpeningInvestment[];
 };
 
 export type Entry = CategoryRef & {
-	amount: Grosze;
+	amount: Money;
 	comment: string | null;
 } & (
 		| { type: CategoryType }
-		| { type: 'investmentWithdrawal'; withdrawnCapital: Grosze }
+		| { type: 'investmentWithdrawal'; withdrawnCapital: Money }
 	);
 
 export type FinanceTransaction = {
@@ -68,7 +68,7 @@ export type FinanceTransaction = {
 	  })
 	| {
 			type: 'adjustment';
-			amount: Grosze;
+			amount: Money;
 			comment: string | null;
 			status: 'completed';
 			recurringTransactionId: null;

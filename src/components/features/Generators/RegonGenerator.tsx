@@ -1,8 +1,8 @@
 import RegonOptions from '@components/features/Generators/Filters/RegonOptions';
-import Button from '@components/ui/Button';
-import CopyButton from '@components/ui/CopyButton';
+import { Button, CopyButton } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
+import Header from '@components/ui/Header';
 import TypewriterText from '@components/ui/TypewriterText';
 import { useAppSelector } from '@store/store';
 import generateRegon from '@utils/generators/regonGenerator';
@@ -25,7 +25,7 @@ const RegonGenerator: FC = () => {
 	};
 
 	return (
-		<CustomBox title={t('generators.regonTitle')}>
+		<CustomBox header={<Header as="h2" title={t('generators.regonTitle')} />}>
 			<div className="grid gap-5 sm:grid-cols-2">
 				<p className="na-generate-result">
 					<TypewriterText text={value} />

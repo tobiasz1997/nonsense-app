@@ -5,6 +5,7 @@ import ManageOptionsFormModal from '@components/features/PickerWheel/ManageOptio
 import Wheel from '@components/features/PickerWheel/Wheel';
 import WheelManagePanel from '@components/features/PickerWheel/WheelManagePanel';
 import WinnerModal from '@components/features/PickerWheel/WinnerModal';
+import Header from '@components/ui/Header';
 import { useLocalStorageHydration } from '@hooks/useLocalStorageHydration';
 import { AppPage } from '@interfaces/appPage';
 import { WheelOption } from '@interfaces/wheelOption';
@@ -45,7 +46,7 @@ const PickerWheelPage: AppPage = () => {
 
 	return (
 		<div className="na-p-page space-y-5">
-			<h1 className="na-title">{t('pickerWheel')}</h1>
+			<Header title={t('pickerWheel')} />
 
 			<section className="flex flex-col md:flex-row gap-4 md:items-start">
 				<div className="flex-1 flex justify-center items-center">

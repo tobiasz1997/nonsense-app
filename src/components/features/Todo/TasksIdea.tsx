@@ -1,4 +1,6 @@
 import { useGetActivity } from '@api/activity.api';
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import {
 	AcademicCapIcon,
 	BriefcaseIcon,
@@ -46,12 +48,15 @@ const TasksIdea: FC<Props> = () => {
 	};
 
 	return (
-		<div className="space-y-4 rounded-2xl bg-pistachio p-5 shadow-xl dark:bg-zinc-500">
-			<div className="flex items-center justify-center space-x-2 text-orange">
-				<h2 className="text-2xl font-bold">{t('ideas.title')}</h2>
-				<LightBulbIcon className="h-5 w-5 stroke-2" />
-			</div>
-
+		<CustomBox
+			className="space-y-4 rounded-2xl!"
+			header={
+				<div className="flex items-center justify-center space-x-2 text-orange">
+					<Header as="h2" title={t('ideas.title')} />
+					<LightBulbIcon className="h-5 w-5 stroke-2" />
+				</div>
+			}
+		>
 			{isLoading ? (
 				<div className="mx-auto max-w-xl space-y-4 ">
 					<div className="h-6 w-full animate-pulse rounded bg-green-dark dark:bg-pistachio"></div>
@@ -85,7 +90,7 @@ const TasksIdea: FC<Props> = () => {
 			) : (
 				<p className="text-center text-green-dark">{t('ideas.noIdeas')}</p>
 			)}
-		</div>
+		</CustomBox>
 	);
 };
 

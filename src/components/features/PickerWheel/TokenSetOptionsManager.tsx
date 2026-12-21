@@ -1,5 +1,5 @@
 import { decryptJson } from '@api/crypto.api';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import { useAppDispatch } from '@store/store';
 import { validateRequired } from '@utils/validators';

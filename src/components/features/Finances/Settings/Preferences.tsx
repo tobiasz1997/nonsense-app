@@ -1,5 +1,5 @@
 import type { FinanceSettings } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormCheckbox from '@components/ui/FormCheckbox';
 import FormSelect from '@components/ui/FormSelect';
 import { useTranslations } from 'next-intl';

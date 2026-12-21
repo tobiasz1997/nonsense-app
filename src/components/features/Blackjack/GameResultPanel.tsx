@@ -1,3 +1,4 @@
+import CustomBox from '@components/ui/CustomBox';
 import { winnerType } from '@interfaces/blackjackType';
 import { lastGameWinner } from '@store/slices/blackjack.slice';
 import { useAppSelector } from '@store/store';
@@ -24,16 +25,20 @@ const GameResultPanel: FC = () => {
 
 	return (
 		lastWinner && (
-			<div className="bg-pistachio dark:bg-zinc-500 dark:text-pistachio shadow-xl text-center font-bold text-green-dark rounded p-3 space-y-3">
-				<h5 className="text-xl">
-					{t('result.' + winnerTypeTitleKey[lastWinner.winner])}
-				</h5>
+			<CustomBox
+				className="dark:text-pistachio text-center font-bold text-green-dark rounded! p-3! space-y-3"
+				header={
+					<h5 className="text-xl">
+						{t('result.' + winnerTypeTitleKey[lastWinner.winner])}
+					</h5>
+				}
+			>
 				<p className="text-sm lg:text-base">
 					{t('result.' + winnerTypeDescriptionKey[lastWinner.winner], {
 						count: Math.abs(lastWinner.coinsBalance)
 					})}
 				</p>
-			</div>
+			</CustomBox>
 		)
 	);
 };

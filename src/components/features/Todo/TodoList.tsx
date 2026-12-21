@@ -1,7 +1,9 @@
 import AddTaskForm from '@components/features/Todo/AddTaskForm';
 import TaskItem from '@components/features/Todo/TaskItem';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import CustomBox from '@components/ui/CustomBox';
 import FormSelect from '@components/ui/FormSelect';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { PlusIcon } from '@heroicons/react/24/solid';
@@ -79,7 +81,7 @@ const TodoList: FC = () => {
 
 	return (
 		<>
-			<section className="space-y-5 rounded-xl bg-pistachio p-5 shadow-xl dark:bg-zinc-500">
+			<CustomBox>
 				<div className="flex items-center justify-between">
 					<FormSelect
 						options={sortByOptionsList}
@@ -109,12 +111,12 @@ const TodoList: FC = () => {
 						/>
 					))}
 				</Reorder.Group>
-			</section>
+			</CustomBox>
 
 			{isAddTaskModalVisible && (
 				<Modal>
 					<ModalBox onClose={() => setIsAddTaskModalVisible(false)}>
-						<h2 className="na-modal-title">{t('addTask')}</h2>
+						<Header as="h2" title={t('addTask')} />
 						<AddTaskForm onSubmit={handleAddTask} />
 					</ModalBox>
 				</Modal>

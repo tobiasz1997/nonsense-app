@@ -1,4 +1,4 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import { validateInputWithStringOfNumbersAndSeparator } from '@utils/validators';
 import { useTranslations } from 'next-intl';

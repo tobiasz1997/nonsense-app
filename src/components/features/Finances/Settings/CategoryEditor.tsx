@@ -1,7 +1,8 @@
 import type { FinanceCategory } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import FormInputColor from '@components/ui/FormInputColor';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import {
@@ -73,7 +74,7 @@ export const CategoryEditor = ({ item, siblings, onSave, onClose }: Props) => {
 						onSave({ ...item, ...values, name: values.name.trim() })
 					)}
 				>
-					<h3 className="pr-10 text-xl font-bold">{t(title)}</h3>
+					<Header as="h3" title={t(title)} className="pr-10" />
 					<FormInput
 						label={t('name')}
 						error={errors.name?.message}

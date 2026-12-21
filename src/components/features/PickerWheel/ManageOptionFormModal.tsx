@@ -1,8 +1,9 @@
 import StarRating from '@components/features/PickerWheel/StarRating';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormCheckbox from '@components/ui/FormCheckbox';
 import FormInput from '@components/ui/FormInput';
 import FormInputColor from '@components/ui/FormInputColor';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import useGenerator from '@hooks/useGenerator';
@@ -56,11 +57,13 @@ const ManageOptionFormModal: FC<Props> = ({ option }) => {
 	return (
 		<Modal>
 			<ModalBox onClose={() => dispatch(closeManageOptionFormModal())}>
-				<h2 className="text-xl font-bold text-orange md:text-3xl mb-4">
-					{t(
+				<Header
+					as="h2"
+					title={t(
 						option === null ? 'pickerWheel.addOption' : 'pickerWheel.editOption'
 					)}
-				</h2>
+					className="mb-4"
+				/>
 				<form
 					noValidate
 					onSubmit={handleSubmit((data: WheelOption) => submit(data))}

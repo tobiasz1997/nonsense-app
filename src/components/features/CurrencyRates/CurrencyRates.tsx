@@ -5,6 +5,8 @@ import {
 } from '@api/nbp.api';
 import CurrencyRateCard from '@components/features/CurrencyRates/CurrencyRateCard/CurrencyRateCard';
 import { getCurrencySummary } from '@components/features/CurrencyRates/currencyRatesHelpers';
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import Loader from '@components/ui/Loader';
 import { useTranslations } from 'next-intl';
 
@@ -17,9 +19,7 @@ const CurrencyRates = () => {
 
 	return (
 		<section className="w-full space-y-4" aria-label={t('title')}>
-			<h2 className="text-xl font-bold text-orange sm:text-3xl">
-				{t('title')}
-			</h2>
+			<Header as="h2" title={t('title')} />
 			{error && data && <p role="alert">{t('currencyRefreshError')}</p>}
 			{gold.error && gold.data && <p role="alert">{t('goldRefreshError')}</p>}
 			<div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -31,14 +31,21 @@ const CurrencyRates = () => {
 						: undefined;
 					if (!summary) {
 						return (
-							<article
+							<CustomBox
 								key={code}
-								className="flex min-h-48 flex-col gap-3 rounded-2xl bg-pistachio p-5 text-green-dark shadow-xl dark:bg-zinc-500 dark:text-pistachio"
+								className="flex min-h-48 flex-col gap-3 rounded-2xl! text-green-dark dark:text-pistachio"
+								header={
+									<Header
+										as="h3"
+										title={
+											<>
+												{t(code)}
+												{code !== 'GOLD' && <> · {code}</>}
+											</>
+										}
+									/>
+								}
 							>
-								<h3 className="font-bold">
-									{t(code)}
-									{code !== 'GOLD' && <> · {code}</>}
-								</h3>
 								<div className="flex flex-1 items-center justify-center text-center">
 									{sourceError ? (
 										<p role="alert">{t('loadRateError', { name: t(code) })}</p>
@@ -56,7 +63,7 @@ const CurrencyRates = () => {
 										</div>
 									)}
 								</div>
-							</article>
+							</CustomBox>
 						);
 					}
 					return <CurrencyRateCard key={code} code={code} summary={summary} />;

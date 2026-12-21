@@ -1,7 +1,9 @@
 import type { FinanceState } from '@store/slices/finances.slice';
 import type { PropsWithChildren } from 'react';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import CustomBox from '@components/ui/CustomBox';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
+import Header from '@components/ui/Header';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -23,10 +25,10 @@ export const FinanceSettings = () => {
 	return (
 		<div key={revision} className="space-y-4">
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<h2 className="text-xl font-bold">{t('sections.settings')}</h2>
+				<Header as="h2" title={t('sections.settings')} />
 				{dirty && <output className="text-sm font-bold">{t('unsaved')}</output>}
 			</div>
-			<section className="space-y-3 rounded-xl bg-pistachio p-3 shadow-lg sm:p-5 dark:bg-zinc-800">
+			<CustomBox className="space-y-3 shadow-lg! max-sm:p-3 dark:bg-zinc-800!">
 				<ExpansionPanel label={t('config.categories')} defaultOpen>
 					<CategorySettings wallet={wallet} />
 				</ExpansionPanel>
@@ -48,7 +50,7 @@ export const FinanceSettings = () => {
 						<WalletPanel showUnsaved={false} />
 					</div>
 				</ExpansionPanel>
-			</section>
+			</CustomBox>
 		</div>
 	);
 };

@@ -1,6 +1,5 @@
 import { encryptJson } from '@api/crypto.api';
-import Button from '@components/ui/Button';
-import CopyButton from '@components/ui/CopyButton';
+import { Button, CopyButton } from '@components/ui/Buttons';
 import { useAppDispatch, useAppSelector } from '@store/store';
 import { useTranslations } from 'next-intl';
 import React, { FC, useState } from 'react';

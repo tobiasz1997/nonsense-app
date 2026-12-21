@@ -1,4 +1,7 @@
 import type { FinanceState } from '@store/slices/finances.slice';
+import { ButtonGroup } from '@components/ui/Buttons';
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import Loader from '@components/ui/Loader';
 import {
 	WalletIcon,
@@ -11,7 +14,6 @@ import {
 	LockOpenIcon
 } from '@heroicons/react/24/outline';
 import { financeRoutes } from '@routes/app.routes';
-import cx from 'classnames';
 import { useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
@@ -54,53 +56,47 @@ const FinancePage = ({ section }: Props) => {
 
 	return (
 		<div className="na-p-page space-y-5 text-green-dark dark:text-pistachio">
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				<h1 className="na-title">{t('title')}</h1>
+			<Header title={t('title')}>
 				<span className="inline-flex items-center gap-2 text-sm font-bold">
 					<StatusIcon aria-hidden="true" className="size-4" />
 					{t(closed ? 'closed' : signedIn ? 'owner' : 'readOnly')}
 				</span>
-			</div>
-			<nav aria-label={t('navigation')} className="flex flex-wrap gap-2">
-				{sections
+			</Header>
+			<ButtonGroup
+				fullWidth
+				aria-label={t('navigation')}
+				value={section}
+				items={sections
 					.filter((item) => signedIn || !item.ownerOnly)
-					.map(({ key, icon: Icon }) => (
-						<Link
-							key={key}
-							href={financeRoutes[key]}
-							aria-current={section === key ? 'page' : undefined}
-							className={cx(
-								'inline-flex items-center gap-2 rounded-lg px-3 py-2 font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange',
-								section === key
-									? 'bg-green-dark text-yellow dark:bg-yellow dark:text-green-dark'
-									: 'bg-pistachio hover:bg-green/40 dark:bg-zinc-800 dark:hover:bg-zinc-900'
-							)}
-						>
-							<Icon className="size-5" aria-hidden="true" />
-							{t(`sections.${key}`)}
-						</Link>
-					))}
-			</nav>
+					.map(({ key, icon }) => ({
+						value: key,
+						icon,
+						href: financeRoutes[key],
+						label: t(`sections.${key}`)
+					}))}
+			/>
 			{wallet &&
 			!restricted &&
 			(section === 'add' ||
 				section === 'history' ||
 				section === 'recurring') ? (
-				<section
+				<CustomBox
 					key={revision}
-					className="space-y-4 rounded-xl bg-pistachio p-3 shadow-xl sm:p-5 dark:bg-zinc-800"
+					className="space-y-4 max-sm:p-3 dark:bg-zinc-800!"
+					header={
+						<div className="flex flex-wrap items-center justify-between gap-2">
+							<Header as="h2" title={t(`sections.${section}`)} />
+							{dirty && (
+								<Link
+									className="text-sm font-bold underline"
+									href={financeRoutes.summary}
+								>
+									{t('unsaved')}
+								</Link>
+							)}
+						</div>
+					}
 				>
-					<div className="flex flex-wrap items-center justify-between gap-2">
-						<h2 className="text-xl font-bold">{t(`sections.${section}`)}</h2>
-						{dirty && (
-							<Link
-								className="text-sm font-bold underline"
-								href={financeRoutes.summary}
-							>
-								{t('unsaved')}
-							</Link>
-						)}
-					</div>
 					{section === 'add' ? (
 						<TransactionForm wallet={wallet} />
 					) : section === 'recurring' ? (
@@ -108,27 +104,32 @@ const FinancePage = ({ section }: Props) => {
 					) : (
 						<TransactionHistory wallet={wallet} canEdit={signedIn} />
 					)}
-				</section>
+				</CustomBox>
 			) : section === 'settings' && signedIn && !closed ? (
 				<FinanceSettings />
 			) : section === 'summary' && wallet ? (
 				<>
 					<FinanceSummary key={revision} wallet={wallet} />
-					<section className="rounded-xl bg-pistachio p-4 shadow-xl dark:bg-zinc-800">
-						<h2 className="mb-3 text-xl font-bold">{t('config.management')}</h2>
+					<CustomBox
+						className="p-4! dark:bg-zinc-800!"
+						header={
+							<Header as="h2" title={t('config.management')} className="mb-3" />
+						}
+					>
 						<WalletPanel showOverview={false} />
-					</section>
+					</CustomBox>
 				</>
 			) : (
-				<section className="rounded-xl bg-pistachio px-5 py-10 text-center shadow-xl dark:bg-zinc-800 sm:py-14">
+				<CustomBox className="py-10 text-center dark:bg-zinc-800! sm:py-14">
 					<div className="mx-auto flex max-w-xl flex-col items-center gap-4">
 						<WalletIcon
 							aria-hidden="true"
 							className="size-12 text-green-dark dark:text-yellow"
 						/>
-						<h2 className="text-2xl font-bold">
-							{restricted ? t('restricted') : t(`sections.${section}`)}
-						</h2>
+						<Header
+							as="h2"
+							title={restricted ? t('restricted') : t(`sections.${section}`)}
+						/>
 						{closed ? (
 							<>
 								<p>{t(signedIn ? 'ownerHint' : 'guestHint')}</p>
@@ -154,7 +155,7 @@ const FinancePage = ({ section }: Props) => {
 						) : null}
 						{!restricted && <WalletPanel />}
 					</div>
-				</section>
+				</CustomBox>
 			)}
 		</div>
 	);

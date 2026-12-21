@@ -9,10 +9,11 @@ import React, {
 	ReactElement,
 	useState
 } from 'react';
+import { focusStyles, iconSizes, sizes, variants } from '../buttonStyles';
 
 type Props = {
-	size?: sizeType;
-	variant?: variantType;
+	size?: keyof typeof sizes;
+	variant?: keyof typeof variants;
 	icon?: ReactElement;
 	submitting?: boolean;
 };
@@ -24,31 +25,6 @@ const Button: FC<ButtonHTMLAttributes<HTMLButtonElement> & Props> = ({
 	...props
 }) => {
 	const [isPending, setIsPending] = useState(false);
-
-	const sizes: Record<sizeType, string> = {
-		small: 'h-9 text-sm px-3 rounded',
-		default: 'h-12 px-3 rounded',
-		fit: 'rounded'
-	};
-
-	const iconSizes: Record<sizeType, string> = {
-		small: 'w-4 h-4',
-		default: 'w-6 h-6',
-		fit: 'h-5 w-5'
-	};
-
-	const variants: Record<variantType, string> = {
-		primary:
-			'text-yellow bg-green-dark hover:bg-green-dark/[0.7] hover:shadow-xl focus:ring-green font-bold',
-		secondary:
-			'text-green-dark bg-pistachio hover:bg-pistachio/70 hover:shadow-xl focus:ring-green font-bold',
-		tertiary:
-			'text-black bg-orange hover:bg-orange/70 hover:shadow-xl focus:ring-yellow-light font-bold',
-		quaternary:
-			'text-green-dark bg-yellow hover:bg-yellow/70 hover:shadow-xl focus:ring-orange font-bold',
-		delete:
-			'text-white bg-red hover:bg-red/70 hover:shadow-xl focus:ring-orange font-bold'
-	};
 
 	const getIsPromise = (res: any) => res && typeof res.then === 'function';
 
@@ -70,9 +46,12 @@ const Button: FC<ButtonHTMLAttributes<HTMLButtonElement> & Props> = ({
 			{...props}
 			onClick={_onClick}
 			className={cx(
-				'relative cursor-pointer flex w-full items-center justify-center whitespace-nowrap transition focus:outline-none focus:ring-4 disabled:opacity-50',
+				'relative cursor-pointer flex w-full items-center justify-center whitespace-nowrap transition',
+				focusStyles,
+				'disabled:opacity-50',
 				props.className,
 				sizes[size ?? 'default'],
+				'rounded',
 				variants[variant ?? 'primary']
 			)}
 			type={props.type}
@@ -120,13 +99,5 @@ const Button: FC<ButtonHTMLAttributes<HTMLButtonElement> & Props> = ({
 		</button>
 	);
 };
-
-type sizeType = 'default' | 'small' | 'fit';
-type variantType =
-	| 'primary'
-	| 'secondary'
-	| 'tertiary'
-	| 'quaternary'
-	| 'delete';
 
 export default Button;

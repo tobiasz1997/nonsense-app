@@ -1,3 +1,4 @@
+import CustomBox from '@components/ui/CustomBox';
 import { useAppSelector } from '@store/store';
 import { useTranslations } from 'next-intl';
 import { FC, useMemo } from 'react';
@@ -23,8 +24,10 @@ const PlayerStatsPanel: FC = () => {
 	}, [gameStats]);
 
 	return (
-		<div className="bg-pistachio dark:bg-zinc-500 dark:text-pistachio shadow-xl text-sm lg:text-base text-center font-bold text-green-dark rounded p-3 space-y-3">
-			<h5 className="text-xl">{t('playerStats')}</h5>
+		<CustomBox
+			className="dark:text-pistachio text-sm lg:text-base text-center font-bold text-green-dark rounded! p-3! space-y-3"
+			header={<h5 className="text-xl">{t('playerStats')}</h5>}
+		>
 			<div className="flex justify-between">
 				<p>{t('coins')}</p>
 				<p>{playerCoins}</p>
@@ -37,7 +40,7 @@ const PlayerStatsPanel: FC = () => {
 				<p>{t('profit')}</p>
 				<p>{profit}</p>
 			</div>
-		</div>
+		</CustomBox>
 	);
 };
 

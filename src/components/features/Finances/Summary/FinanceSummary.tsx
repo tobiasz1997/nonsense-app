@@ -1,7 +1,9 @@
 import type { FinanceData, FinanceTransaction } from '@interfaces/finance';
 import type { FinanceState } from '@store/slices/finances.slice';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import CustomBox from '@components/ui/CustomBox';
 import FormInput from '@components/ui/FormInput';
+import Header from '@components/ui/Header';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import cx from 'classnames';
 import { useTranslations } from 'next-intl';
@@ -28,7 +30,7 @@ const metrics = [
 	'invested',
 	'capital'
 ] as const;
-const panel = 'rounded-xl bg-pistachio p-4 shadow-sm dark:bg-zinc-800';
+const panel = 'p-4! shadow-sm! dark:bg-zinc-800!';
 const options = 'flex flex-wrap gap-1';
 const toggle = (selected: boolean) =>
 	cx(
@@ -55,7 +57,11 @@ export const FinanceSummary = ({ wallet }: Props) => {
 	const hidden = wallet.settings.hideAmounts && !revealed;
 	const start = wallet.openingBalance.startPeriod;
 	if (!summary) {
-		return <p className={panel}>{t('summary.future', { start })}</p>;
+		return (
+			<CustomBox className={panel}>
+				<p>{t('summary.future', { start })}</p>
+			</CustomBox>
+		);
 	}
 	const { current, months, opening } = summary;
 	const previous = summary[comparison];
@@ -141,13 +147,13 @@ export const FinanceSummary = ({ wallet }: Props) => {
 						value == null ? null : compareFinanceValues(value, old ?? null);
 					const delta = diff?.difference;
 					return (
-						<div
+						<CustomBox
 							key={key}
 							className={cx(
-								'min-w-0 rounded-xl p-4 shadow-sm',
+								'min-w-0 p-4! shadow-sm!',
 								key === 'capital'
-									? 'bg-green-dark text-yellow dark:bg-yellow dark:text-green-dark'
-									: 'bg-pistachio dark:bg-zinc-800'
+									? 'bg-green-dark! text-yellow dark:bg-yellow! dark:text-green-dark'
+									: 'dark:bg-zinc-800!'
 							)}
 						>
 							<dt className="text-sm">{label(key)}</dt>
@@ -171,22 +177,27 @@ export const FinanceSummary = ({ wallet }: Props) => {
 												percent(diff?.percent ?? null, true)}
 								</dd>
 							)}
-						</div>
+						</CustomBox>
 					);
 				})}
 			</dl>
-			<div className={panel}>
+			<CustomBox className={panel}>
 				<div className="flex flex-wrap justify-between gap-2">
 					<span>{t('summary.forecast', { period })}</span>
 					<strong>{hidden ? '••••' : money(current.forecastBalance)}</strong>
 				</div>
-			</div>
+			</CustomBox>
 			{!hidden && (
 				<>
 					<div className="flex flex-wrap items-center justify-between gap-3">
-						<h2 className="text-lg font-bold">
-							{summary.start} – {period}
-						</h2>
+						<Header
+							as="h2"
+							title={
+								<>
+									{summary.start} – {period}
+								</>
+							}
+						/>
 						<div className={options}>
 							{chartRanges.map((r) => (
 								<button
@@ -203,10 +214,17 @@ export const FinanceSummary = ({ wallet }: Props) => {
 					</div>
 					<div className="grid gap-4 lg:grid-cols-2">
 						{(['averages', 'investments'] as const).map((group) => (
-							<div key={group} className={panel}>
-								<h3 className="mb-3 text-lg font-bold">
-									{t(`summary.${group}`)}
-								</h3>
+							<CustomBox
+								key={group}
+								className={panel}
+								header={
+									<Header
+										as="h3"
+										title={t(`summary.${group}`)}
+										className="mb-3"
+									/>
+								}
+							>
 								<dl className="space-y-2">
 									{summary[group].map(({ key, value }) => (
 										<div
@@ -218,7 +236,7 @@ export const FinanceSummary = ({ wallet }: Props) => {
 										</div>
 									))}
 								</dl>
-							</div>
+							</CustomBox>
 						))}
 						<Timeline
 							key={'flows' + range + period}
@@ -283,8 +301,10 @@ const EntryList = ({
 	const { money } = useSummaryFormat();
 	const names = new Map(wallet.categories.map((c) => [c.id, c.name]));
 	return (
-		<div className={panel}>
-			<h3 className="mb-2 font-bold">{title}</h3>
+		<CustomBox
+			className={panel}
+			header={<Header as="h3" title={title} className="mb-2" />}
+		>
 			{!entries.length && <p>{t('summary.empty')}</p>}
 			<ul className="divide-y divide-green-dark/20 dark:divide-white/20">
 				{entries.map((e) => (
@@ -306,6 +326,6 @@ const EntryList = ({
 					</li>
 				))}
 			</ul>
-		</div>
+		</CustomBox>
 	);
 };

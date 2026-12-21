@@ -1,4 +1,5 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import TypewriterText from '@components/ui/TypewriterText';
@@ -39,7 +40,7 @@ const DrawCoinsModal: FC<Props> = (props) => {
 	return (
 		<Modal>
 			<ModalBox onClose={props.onClose}>
-				<h2 className="na-modal-title">{t('blackjack.drawCoins')}</h2>
+				<Header as="h2" title={t('blackjack.drawCoins')} />
 				<p className="text-green-dark dark:text-yellow text-3xl text-center font-bold mt-3 mb-5">
 					<TypewriterText text={generatedNumber.toString()} />
 				</p>

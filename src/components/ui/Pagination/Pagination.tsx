@@ -1,4 +1,4 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormSelect from '@components/ui/FormSelect';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid';
 import { FC, useMemo } from 'react';

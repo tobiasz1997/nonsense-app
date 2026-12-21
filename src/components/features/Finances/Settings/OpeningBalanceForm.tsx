@@ -1,7 +1,8 @@
 import type { FinanceData, OpeningInvestment } from '@interfaces/finance';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import FormSelect from '@components/ui/FormSelect';
+import Header from '@components/ui/Header';
 import { PlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
@@ -131,7 +132,7 @@ export const OpeningBalanceForm = ({ wallet }: { wallet: FinanceData }) => {
 					})}
 				/>
 			</div>
-			<h3 className="font-bold">{t('investments')}</h3>
+			<Header as="h3" title={t('investments')} />
 			{fields.map((field, index) => {
 				const row = investments[index] ?? field;
 				const original = openingBalance.investments.find(

@@ -1,6 +1,6 @@
 import { FinanceSignOutContext } from '@components/features/Finances/FinanceSession';
 import Avatar from '@components/ui/Avatar';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import Popup from '@components/ui/Popup';
 import { signOut, useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
