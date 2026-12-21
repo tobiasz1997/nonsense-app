@@ -1,0 +1,199 @@
+import type { FinanceState } from '@store/slices/finances.slice';
+import Button from '@components/ui/Button';
+import FormCheckbox from '@components/ui/FormCheckbox';
+import FormInput from '@components/ui/FormInput';
+import FormTextarea from '@components/ui/FormTextarea';
+import {
+	decryptWallet,
+	importPassword,
+	MAX_BACKUP_BYTES,
+	WalletError
+} from '@crypto/financeCrypto';
+import { useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useSelector } from 'react-redux';
+import { createFinanceCategories } from './financeCategories.const';
+import { getWalletMonth, useFinanceSession } from './FinanceSession';
+import { isPeriod } from './financeValidators';
+
+export type WalletMode = 'create' | 'file' | 'token' | 'change';
+type Props = { mode: WalletMode; onClose: () => void };
+type Fields = {
+	password: string;
+	repeat: string;
+	period: string;
+	files: FileList;
+	token: string;
+};
+
+export const WalletForm = ({ mode, onClose }: Props) => {
+	const t = useTranslations('finances');
+	const [visible, setVisible] = useState(false);
+	const [currentMonth] = useState(getWalletMonth);
+	const active = useRef(true);
+	const session = useFinanceSession();
+	const replacing = useSelector((state: FinanceState) => Boolean(state.wallet));
+	const {
+		register,
+		handleSubmit,
+		setError,
+		setFocus,
+		formState: { errors, isSubmitting }
+	} = useForm<Fields>();
+	const newPassword = mode === 'create' || mode === 'change';
+
+	useEffect(() => {
+		active.current = true;
+		const firstField = {
+			file: 'files',
+			token: 'token',
+			create: 'period',
+			change: 'password'
+		} as const;
+		setFocus(firstField[mode]);
+		return () => {
+			active.current = false;
+		};
+	}, [mode, setFocus]);
+
+	const submit = async ({ password, files, token, period }: Fields) => {
+		try {
+			if (newPassword) {
+				const secret = await importPassword(password);
+				if (!active.current) {
+					return;
+				}
+				if (mode === 'change') {
+					session.changePassword(secret);
+				} else {
+					session.open(
+						{
+							version: 1,
+							settings: {
+								defaultTransactionType: 'expense',
+								chartRange: '12M',
+								hideAmounts: false
+							},
+							openingBalance: { startPeriod: period, cash: 0, investments: [] },
+							categories: createFinanceCategories((key) =>
+								t(`categories.${key}`)
+							),
+							transactions: [],
+							recurringTransactions: []
+						},
+						secret,
+						true
+					);
+				}
+			} else {
+				const source = mode === 'file' ? await readBackup(files[0]) : token;
+				const { data, secret } = await decryptWallet(source, password);
+				if (!active.current || (replacing && !window.confirm(t('replace')))) {
+					return;
+				}
+				session.open(data, secret, false);
+			}
+			onClose();
+		} catch (error) {
+			setError('root', {
+				message: t(
+					error instanceof WalletError
+						? `errors.${error.reason}`
+						: 'errors.failed'
+				)
+			});
+		}
+	};
+	return (
+		<form
+			noValidate
+			onSubmit={(event) => handleSubmit(submit)(event)}
+			className="space-y-4"
+		>
+			<h2 className="pr-10 text-2xl font-bold">{t(mode)}</h2>
+			{mode === 'create' && (
+				<FormInput
+					type="month"
+					label={t('period')}
+					defaultValue={currentMonth}
+					{...register('period', {
+						validate: (value) => isPeriod(value) || t('errors.period')
+					})}
+					error={errors.period?.message}
+				/>
+			)}
+			{mode === 'file' && (
+				<label className="block space-y-2">
+					<span className="font-bold">{t('selectFile')}</span>
+					<input
+						type="file"
+						accept=".enc"
+						className="block w-full cursor-pointer rounded border p-2 file:mr-3 file:cursor-pointer"
+						{...register('files', {
+							validate: (files) => Boolean(files?.length) || t('errors.file')
+						})}
+					/>
+					{errors.files && <span role="alert">{errors.files.message}</span>}
+				</label>
+			)}
+			{mode === 'token' && (
+				<FormTextarea
+					label={t('token')}
+					rows={4}
+					spellCheck={false}
+					autoComplete="off"
+					{...register('token', {
+						required: t('errors.invalid'),
+						maxLength: { value: MAX_BACKUP_BYTES, message: t('errors.size') }
+					})}
+					error={errors.token?.message}
+				/>
+			)}
+			<FormInput
+				type={visible ? 'text' : 'password'}
+				label={t(newPassword ? 'newPassword' : 'password')}
+				autoComplete={newPassword ? 'new-password' : 'current-password'}
+				{...register('password', {
+					validate: (value) =>
+						Array.from(value).length >= 8 || t('errors.short')
+				})}
+				error={errors.password?.message}
+			/>
+			{newPassword && (
+				<FormInput
+					type={visible ? 'text' : 'password'}
+					autoComplete="new-password"
+					label={t('repeat')}
+					{...register('repeat', {
+						validate: (value, fields) =>
+							value === fields.password || t('errors.match')
+					})}
+					error={errors.repeat?.message}
+				/>
+			)}
+			<FormCheckbox
+				checked={visible}
+				onChange={() => setVisible((v) => !v)}
+				label={t('showPassword')}
+			/>
+			{newPassword && <p className="text-sm">{t('passwordHint')}</p>}
+			{mode === 'change' && <p className="text-sm">{t('changeHint')}</p>}
+			{errors.root && (
+				<p className="font-bold" role="alert">
+					{errors.root.message}
+				</p>
+			)}
+			<Button type="submit" submitting={isSubmitting}>
+				{t(newPassword ? mode : 'open')}
+			</Button>
+		</form>
+	);
+};
+
+const readBackup = async (file: File) => {
+	if (file.size > MAX_BACKUP_BYTES) {
+		throw new WalletError('size');
+	}
+	return file.text();
+};
