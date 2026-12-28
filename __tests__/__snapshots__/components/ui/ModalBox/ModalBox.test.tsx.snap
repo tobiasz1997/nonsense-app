@@ -126,9 +126,6 @@ exports[`Modal Box > should render without crashing 1`] = `
                 />
               </svg>
             </span>
-            <span
-              class="flex w-full justify-center"
-            />
           </span>
         </button>
       </div>

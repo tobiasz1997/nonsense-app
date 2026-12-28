@@ -5,11 +5,10 @@ import type {
 	RecurringTransaction
 } from '@interfaces/finance';
 import { Button } from '@components/ui/Buttons';
-import FormInput from '@components/ui/FormInput';
+import FormCalendarInput from '@components/ui/FormCalendarInput';
 import FormSelect from '@components/ui/FormSelect';
-import { PlusIcon } from '@heroicons/react/24/outline';
+import { PlusIcon } from '@heroicons/react/20/solid';
 import { useReturnFocus } from '@hooks/useReturnFocus';
-import cx from 'classnames';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import {
@@ -22,6 +21,7 @@ import { v4 as uuid } from 'uuid';
 import type { TransactionFields } from './transactionHelpers';
 import { getWalletMonth } from '../FinanceSession';
 import { isPeriod } from '../financeValidators';
+import { formatFinanceMonth } from '../formatFinanceDate';
 import {
 	entryFields,
 	intervals,
@@ -239,7 +239,7 @@ export const TransactionForm = ({
 					onChange={() => setSaved(0)}
 				>
 					<div className="max-w-xs">
-						<FormInput
+						<FormCalendarInput
 							type="month"
 							min={start}
 							readOnly={
@@ -251,7 +251,9 @@ export const TransactionForm = ({
 							{...register('period', {
 								validate: (value) =>
 									(isPeriod(value) && value >= start) ||
-									t('transactions.periodError', { period: start })
+									t('transactions.periodError', {
+										period: formatFinanceMonth(start)
+									})
 							})}
 						/>
 					</div>
@@ -267,7 +269,7 @@ export const TransactionForm = ({
 								}))}
 								{...register('interval')}
 							/>
-							<FormInput
+							<FormCalendarInput
 								type="month"
 								label={t('recurring.end')}
 								error={errors.end?.message}
@@ -296,12 +298,10 @@ export const TransactionForm = ({
 							/>
 						)}
 					<table
-						className={cx('block w-full', !single && 'xl:table xl:table-fixed')}
+						className="block w-full"
 						aria-label={t('transactions.entries')}
 					>
-						<tbody
-							className={cx('grid gap-3', !single && 'xl:table-row-group')}
-						>
+						<tbody className="grid gap-3">
 							{fields.map((field, index) => (
 								<TransactionInputs
 									key={field.id}
@@ -332,8 +332,7 @@ export const TransactionForm = ({
 							<Button
 								type="button"
 								className="max-w-max"
-								size="small"
-								icon={<PlusIcon />}
+								icon={<PlusIcon aria-hidden="true" />}
 								onClick={() => {
 									setSaved(0);
 									append(
@@ -343,10 +342,7 @@ export const TransactionForm = ({
 							>
 								{t('transactions.addRow')}
 							</Button>
-							<TransactionSummary
-								entries={preview}
-								hidden={wallet.settings.hideAmounts}
-							/>
+							<TransactionSummary entries={preview} />
 						</>
 					)}
 					{errors.root && <p role="alert">{errors.root.message}</p>}

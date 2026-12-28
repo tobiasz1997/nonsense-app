@@ -1,5 +1,6 @@
 import type { FinanceData, OpeningInvestment } from '@interfaces/finance';
 import { Button } from '@components/ui/Buttons';
+import FormCalendarInput from '@components/ui/FormCalendarInput';
 import FormInput from '@components/ui/FormInput';
 import FormSelect from '@components/ui/FormSelect';
 import Header from '@components/ui/Header';
@@ -8,6 +9,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { v4 as uuid } from 'uuid';
 import { isPeriod } from '../financeValidators';
+import { formatFinanceMonth } from '../formatFinanceDate';
 import {
 	inputAmount,
 	ordered,
@@ -108,7 +110,7 @@ export const OpeningBalanceForm = ({ wallet }: { wallet: FinanceData }) => {
 	return (
 		<form noValidate onSubmit={handleSubmit(submit)} className="space-y-4 py-3">
 			<div className="grid gap-3 sm:grid-cols-2">
-				<FormInput
+				<FormCalendarInput
 					type="month"
 					max={earliest}
 					label={t('start')}
@@ -118,7 +120,7 @@ export const OpeningBalanceForm = ({ wallet }: { wallet: FinanceData }) => {
 							!isPeriod(value)
 								? t('invalidPeriod')
 								: earliest && value > earliest
-									? t('beforeEntries', { period: earliest })
+									? t('beforeEntries', { period: formatFinanceMonth(earliest) })
 									: true
 					})}
 				/>
@@ -157,7 +159,7 @@ export const OpeningBalanceForm = ({ wallet }: { wallet: FinanceData }) => {
 				return (
 					<div
 						key={field.id}
-						className="grid items-start gap-2 rounded-lg bg-white/40 p-3 md:grid-cols-[1fr_1fr_1fr_auto] dark:bg-zinc-700"
+						className="grid items-start gap-2 rounded-lg bg-sage p-3 md:grid-cols-[1fr_1fr_1fr_auto] dark:bg-zinc-700"
 					>
 						<FormSelect
 							label={t('category')}

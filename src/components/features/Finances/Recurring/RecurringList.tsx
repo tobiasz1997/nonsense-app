@@ -1,5 +1,6 @@
 import type { FinanceData, RecurringTransaction } from '@interfaces/finance';
 import { Button } from '@components/ui/Buttons';
+import { useConfirmation } from '@components/ui/ConfirmationModal';
 import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
@@ -14,6 +15,7 @@ import { useReturnFocus } from '@hooks/useReturnFocus';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { getWalletMonth } from '../FinanceSession';
+import { formatFinanceMonth } from '../formatFinanceDate';
 import { TransactionForm } from '../Transactions/TransactionForm';
 import { useChangeRecurring } from './useChangeRecurring';
 
@@ -25,10 +27,9 @@ export const RecurringList = ({ wallet, canEdit }: Props) => {
 	const [today] = useState(getWalletMonth);
 	const [editor, setEditor] = useState<RecurringTransaction | null>();
 	const [failed, setFailed] = useState(false);
-	const [revealed, setRevealed] = useState(false);
+	const confirm = useConfirmation();
 	const change = useChangeRecurring();
 	useReturnFocus(editor !== undefined);
-	const hidden = wallet.settings.hideAmounts && !revealed;
 	const categories = new Map(wallet.categories.map((c) => [c.id, c.name]));
 	const templates = wallet.recurringTransactions;
 	return (
@@ -36,21 +37,11 @@ export const RecurringList = ({ wallet, canEdit }: Props) => {
 			<div className="flex flex-wrap gap-2">
 				{canEdit && (
 					<Button
-						size="small"
 						className="max-w-max"
 						icon={<PlusIcon />}
 						onClick={() => setEditor(null)}
 					>
 						{t('recurring.add')}
-					</Button>
-				)}
-				{wallet.settings.hideAmounts && (
-					<Button
-						size="small"
-						className="max-w-max"
-						onClick={() => setRevealed(!revealed)}
-					>
-						{t(revealed ? 'config.conceal' : 'config.reveal')}
 					</Button>
 				)}
 			</div>
@@ -84,16 +75,17 @@ export const RecurringList = ({ wallet, canEdit }: Props) => {
 								</div>
 								<div className="space-y-1">
 									<p className="font-bold tabular-nums">
-										{hidden
-											? '••••'
-											: format.number(s.amount / 100, {
-													style: 'currency',
-													currency: 'PLN'
-												})}{' '}
+										{format.number(s.amount / 100, {
+											style: 'currency',
+											currency: 'PLN'
+										})}{' '}
 										· {t('recurring.every', { count: s.intervalMonths })}
 									</p>
 									<p className="text-sm">
-										{s.startPeriod} – {s.endPeriod ?? t('recurring.indefinite')}{' '}
+										{formatFinanceMonth(s.startPeriod)} –{' '}
+										{s.endPeriod
+											? formatFinanceMonth(s.endPeriod)
+											: t('recurring.indefinite')}{' '}
 										·{' '}
 										{t(
 											ended
@@ -110,7 +102,6 @@ export const RecurringList = ({ wallet, canEdit }: Props) => {
 											size="fit"
 											className="size-9!"
 											variant="secondary"
-											disabled={hidden}
 											aria-label={t('config.edit', { name })}
 											title={t('config.edit', { name })}
 											icon={<PencilSquareIcon />}
@@ -134,13 +125,39 @@ export const RecurringList = ({ wallet, canEdit }: Props) => {
 											aria-label={t('recurring.stop', { name })}
 											title={t('recurring.stop', { name })}
 											icon={<StopIcon />}
-											onClick={() => {
-												if (window.confirm(t('recurring.confirm', { name }))) {
+											onClick={async () => {
+												if (
+													await confirm({
+														title: t('recurring.stop', { name }),
+														content: t('recurring.confirm', { name }),
+														variant: 'delete'
+													})
+												) {
 													setFailed(!change({ kind: 'end', id: s.id, today }));
 												}
 											}}
 										/>
 									</div>
+								)}
+								{canEdit && ended && (
+									<Button
+										className="max-w-max"
+										icon={<PlayIcon aria-hidden="true" />}
+										onClick={async () => {
+											if (
+												await confirm({
+													title: t('recurring.restore'),
+													content: t('recurring.confirmRestore', { name })
+												})
+											) {
+												setFailed(
+													!change({ kind: 'restore', id: s.id, today })
+												);
+											}
+										}}
+									>
+										{t('recurring.restore')}
+									</Button>
 								)}
 							</li>
 						);

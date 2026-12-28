@@ -1,6 +1,9 @@
 import type { FinanceState } from '@store/slices/finances.slice';
 import { Button } from '@components/ui/Buttons';
+import { useConfirmation } from '@components/ui/ConfirmationModal';
+import FormCalendarInput from '@components/ui/FormCalendarInput';
 import FormCheckbox from '@components/ui/FormCheckbox';
+import FormFileInput from '@components/ui/FormFileInput';
 import FormInput from '@components/ui/FormInput';
 import FormTextarea from '@components/ui/FormTextarea';
 import Header from '@components/ui/Header';
@@ -33,6 +36,7 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 	const [visible, setVisible] = useState(false);
 	const [currentMonth] = useState(getWalletMonth);
 	const active = useRef(true);
+	const confirm = useConfirmation();
 	const session = useFinanceSession();
 	const replacing = useSelector((state: FinanceState) => Boolean(state.wallet));
 	const {
@@ -73,8 +77,7 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 							version: 1,
 							settings: {
 								defaultTransactionType: 'expense',
-								chartRange: '12M',
-								hideAmounts: false
+								chartRange: '12M'
 							},
 							openingBalance: { startPeriod: period, cash: 0, investments: [] },
 							categories: createFinanceCategories((key) =>
@@ -90,7 +93,20 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 			} else {
 				const source = mode === 'file' ? await readBackup(files[0]) : token;
 				const { data, secret } = await decryptWallet(source, password);
-				if (!active.current || (replacing && !window.confirm(t('replace')))) {
+				if (!active.current) {
+					return;
+				}
+				if (
+					replacing &&
+					!(await confirm({
+						title: t('replaceTitle'),
+						content: t('replace'),
+						variant: 'delete'
+					}))
+				) {
+					return;
+				}
+				if (!active.current) {
 					return;
 				}
 				session.open(data, secret, false);
@@ -106,6 +122,7 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 			});
 		}
 	};
+
 	return (
 		<form
 			noValidate
@@ -114,7 +131,7 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 		>
 			<Header as="h2" title={t(mode)} className="pr-10" />
 			{mode === 'create' && (
-				<FormInput
+				<FormCalendarInput
 					type="month"
 					label={t('period')}
 					defaultValue={currentMonth}
@@ -125,18 +142,14 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 				/>
 			)}
 			{mode === 'file' && (
-				<label className="block space-y-2">
-					<span className="font-bold">{t('selectFile')}</span>
-					<input
-						type="file"
-						accept=".enc"
-						className="block w-full cursor-pointer rounded border p-2 file:mr-3 file:cursor-pointer"
-						{...register('files', {
-							validate: (files) => Boolean(files?.length) || t('errors.file')
-						})}
-					/>
-					{errors.files && <span role="alert">{errors.files.message}</span>}
-				</label>
+				<FormFileInput
+					label={t('selectFile')}
+					accept=".enc"
+					{...register('files', {
+						validate: (files) => Boolean(files?.length) || t('errors.file')
+					})}
+					error={errors.files?.message}
+				/>
 			)}
 			{mode === 'token' && (
 				<FormTextarea

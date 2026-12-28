@@ -1,6 +1,5 @@
 import type { FinanceSettings } from '@interfaces/finance';
 import { Button } from '@components/ui/Buttons';
-import FormCheckbox from '@components/ui/FormCheckbox';
 import FormSelect from '@components/ui/FormSelect';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
@@ -42,8 +41,7 @@ export const Preferences = ({ settings }: { settings: FinanceSettings }) => {
 				}))}
 				{...register('chartRange')}
 			/>
-			<FormCheckbox label={t('hide')} {...register('hideAmounts')} />
-			<div className="flex items-center justify-end gap-3">
+			<div className="flex items-center justify-end gap-3 md:col-span-2">
 				{isSubmitSuccessful && !isDirty && <output>{t('saved')}</output>}
 				<Button type="submit" className="max-w-max" disabled={!isDirty}>
 					{t('save')}

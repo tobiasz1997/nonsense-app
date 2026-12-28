@@ -116,7 +116,7 @@ export const CategoryEditor = ({ item, siblings, onSave, onClose }: Props) => {
 								<Button
 									key={key}
 									type="button"
-									variant={icon === key ? 'quaternary' : 'secondary'}
+									variant={icon === key ? 'tertiary' : 'quaternary'}
 									size="fit"
 									className="h-10"
 									aria-label={t(`icons.${key}`)}

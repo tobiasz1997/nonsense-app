@@ -10,13 +10,13 @@ zaszyfrowany plik lub token zapisany przez użytkownika.
 
 ## Dostęp do portfela
 
-| Operacja | Gość | Użytkownik zalogowany przez Microsoft |
-| --- | --- | --- |
-| Otworzenie istniejącego pliku lub tokena po podaniu hasła | Tak | Tak |
-| Podsumowanie, historia, wykresy i podgląd planów | Tak | Tak |
-| Utworzenie portfela, edycja i eksport | Nie | Tak |
-| Zarządzanie kategoriami i ustawieniami | Nie | Tak |
-| Synchronizacja z Azure po jej wdrożeniu | Nie | Tylko własny portfel |
+| Operacja                                                  | Gość | Użytkownik zalogowany przez Microsoft |
+| --------------------------------------------------------- | ---- | ------------------------------------- |
+| Otworzenie istniejącego pliku lub tokena po podaniu hasła | Tak  | Tak                                   |
+| Podsumowanie, historia, wykresy i podgląd planów          | Tak  | Tak                                   |
+| Utworzenie portfela, edycja i eksport                     | Nie  | Tak                                   |
+| Zarządzanie kategoriami i ustawieniami                    | Nie  | Tak                                   |
+| Synchronizacja z Azure po jej wdrożeniu                   | Nie  | Tylko własny portfel                  |
 
 Gość zaczyna od wyboru pliku lub wklejenia tokena. Po odszyfrowaniu może
 przeglądać dane tylko w bieżącej sesji. Bez otwartego portfela wejście
@@ -34,13 +34,13 @@ portfela użytkownika w Azure.
 
 Moduł korzysta z Next.js Pages Router, wspólnej nawigacji i tłumaczeń PL/EN.
 
-| Adres | Zawartość |
-| --- | --- |
-| `/finances` | Otwarcie portfela, wybór miesiąca, podsumowanie, wykresy, ostatnie wpisy i nadchodzące płatności |
-| `/finances/add` | Osobna strona do dodania jednej lub wielu transakcji |
-| `/finances/history` | Filtry, wyszukiwanie komentarzy, edycja, usuwanie i zatwierdzanie pozycji planowanych |
-| `/finances/recurring` | Szablony cykliczne, częstotliwość i okres obowiązywania |
-| `/finances/settings` | Kategorie, bilans otwarcia, korekta salda, preferencje, hasło, import i eksport |
+| Adres                 | Zawartość                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| `/finances`           | Otwarcie portfela, wybór miesiąca, podsumowanie, wykresy, ostatnie wpisy i nadchodzące płatności |
+| `/finances/add`       | Osobna strona do dodania jednej lub wielu transakcji                                             |
+| `/finances/history`   | Filtry, wyszukiwanie komentarzy, edycja, usuwanie i zatwierdzanie pozycji planowanych            |
+| `/finances/recurring` | Szablony cykliczne, częstotliwość i okres obowiązywania                                          |
+| `/finances/settings`  | Kategorie, bilans otwarcia, korekta salda, preferencje, hasło, import i eksport                  |
 
 ### Dodawanie transakcji
 
@@ -49,12 +49,12 @@ uzupełnić grudzień bez podawania dnia zakupu. Formularz zaczyna się od jedne
 wiersza i korzysta z wzorca `ScheduleDatesForm` oraz `useFieldArray`.
 Na komputerze jest tabelą, na telefonie każdy wiersz tworzy osobny blok.
 
-| Typ | Kategoria | Podkategoria | Kwota w PLN | Komentarz | Planowana |
-| --- | --- | --- | ---: | --- | --- |
-| Przychód | B2B | | 15 000,00 | Faktura za grudzień | Nie |
-| Wydatek | Pozostałe | | 3 000,00 | Śpiwór zimowy | Nie |
-| Inwestycja | Obligacje | TOS | 2 000,00 | | Nie |
-| Wydatek | Auto | Ubezpieczenie | 1 500,00 | | Tak |
+| Typ        | Kategoria | Podkategoria  | Kwota w PLN | Komentarz           | Planowana |
+| ---------- | --------- | ------------- | ----------: | ------------------- | --------- |
+| Przychód   | B2B       |               |   15 000,00 | Faktura za grudzień | Nie       |
+| Wydatek    | Pozostałe |               |    3 000,00 | Śpiwór zimowy       | Nie       |
+| Inwestycja | Obligacje | TOS           |    2 000,00 |                     | Nie       |
+| Wydatek    | Auto      | Ubezpieczenie |    1 500,00 |                     | Tak       |
 
 - Przycisk „+ Dodaj pozycję” dopisuje wiersz z typem poprzedniej pozycji.
   Można też zduplikować lub usunąć wiersz przed zapisem.
@@ -81,7 +81,7 @@ Koszt działalności → ZUS i Inwestycja → Obligacje → COI.
   powiązania. Archiwizacja ukrywa pozycję przy nowych wpisach i zachowuje historię.
 - Usunąć można tylko pozycję bez dzieci i odwołań w transakcjach, szablonach
   oraz bilansie otwarcia. Wycofania korzystają z tych samych kategorii co inwestycje.
-- Preferencje obejmują domyślny typ wpisu, zakres wykresów i ukrywanie kwot.
+- Preferencje obejmują domyślny typ wpisu i zakres wykresów.
   Przywrócenie kategorii domyślnych, czyszczenie historii i usunięcie portfela
   wymagają osobnego potwierdzenia oraz ochrony istniejących powiązań.
 
@@ -91,14 +91,14 @@ Kwoty zapisujemy jako całkowite liczby groszy. Kwota 12,99 zł to 1299.
 Użytkownik sam przelicza waluty obce. Wpisuje faktyczny wpływ z faktury
 oraz oddzielne płatności ZUS, VAT, PIT i księgowości. Aplikacja nie oblicza podatków.
 
-| Typ | Zmiana gotówki | Zmiana zainwestowanego kapitału |
-| --- | ---: | ---: |
-| `income` | +kwota | 0 |
-| `businessExpense` | −kwota | 0 |
-| `expense` | −kwota | 0 |
-| `investment` | −kwota | +kwota |
-| `investmentWithdrawal` | +otrzymana kwota | −wycofany kapitał |
-| `adjustment` | różnica ze znakiem | 0 |
+| Typ                    |     Zmiana gotówki | Zmiana zainwestowanego kapitału |
+| ---------------------- | -----------------: | ------------------------------: |
+| `income`               |             +kwota |                               0 |
+| `businessExpense`      |             −kwota |                               0 |
+| `expense`              |             −kwota |                               0 |
+| `investment`           |             −kwota |                          +kwota |
+| `investmentWithdrawal` |   +otrzymana kwota |               −wycofany kapitał |
+| `adjustment`           | różnica ze znakiem |                               0 |
 
 **Bilans otwarcia** opisuje stan przed pierwszą transakcją miesiąca startowego.
 Dla stycznia 2027 można wpisać stan z końca grudnia 2026. Gotówka i kapitał
@@ -170,14 +170,14 @@ miesiące wynosi 3 375 zł. Okresy sprzed bilansu otwarcia pomijamy w średniej.
 
 Przykład kontrolny dla jednego miesiąca bez korekt i sprzedaży inwestycji
 
-| Pozycja | Wartość |
-| --- | ---: |
-| Początkowa gotówka / kapitał inwestycyjny | 47 000 zł / 50 000 zł |
+| Pozycja                                         |                         Wartość |
+| ----------------------------------------------- | ------------------------------: |
+| Początkowa gotówka / kapitał inwestycyjny       |           47 000 zł / 50 000 zł |
 | Wpływy / koszty działalności / wydatki prywatne | 15 000 zł / 5 800 zł / 4 200 zł |
-| Do dyspozycji / oszczędności | 9 200 zł / 5 000 zł |
-| Inwestycje / zmiana gotówki | 3 000 zł / +2 000 zł |
-| Końcowa gotówka / kapitał inwestycyjny | 49 000 zł / 53 000 zł |
-| Łączny stan / stopa oszczędności | 102 000 zł / 54,35% |
+| Do dyspozycji / oszczędności                    |             9 200 zł / 5 000 zł |
+| Inwestycje / zmiana gotówki                     |            3 000 zł / +2 000 zł |
+| Końcowa gotówka / kapitał inwestycyjny          |           49 000 zł / 53 000 zł |
+| Łączny stan / stopa oszczędności                |             102 000 zł / 54,35% |
 
 Wykresy obejmują strukturę wydatków i inwestycji, miesięczne wpływy i wydatki,
 zmiany kapitału oraz stopę oszczędności. Zakresy to 3, 6 i 12 miesięcy,
@@ -198,77 +198,76 @@ type CategoryType = 'income' | 'businessExpense' | 'expense' | 'investment';
 type TransactionType = CategoryType | 'investmentWithdrawal' | 'adjustment';
 
 type FinanceData = {
-  version: 1;
-  settings: FinanceSettings;
-  openingBalance: OpeningBalance;
-  categories: FinanceCategory[];
-  transactions: FinanceTransaction[];
-  recurringTransactions: RecurringTransaction[];
+	version: 1;
+	settings: FinanceSettings;
+	openingBalance: OpeningBalance;
+	categories: FinanceCategory[];
+	transactions: FinanceTransaction[];
+	recurringTransactions: RecurringTransaction[];
 };
 
 type FinanceSettings = {
-  defaultTransactionType: Exclude<TransactionType, 'adjustment'>;
-  chartRange: '3M' | '6M' | '12M' | 'YTD' | 'ALL';
-  hideAmounts: boolean;
+	defaultTransactionType: Exclude<TransactionType, 'adjustment'>;
+	chartRange: '3M' | '6M' | '12M' | 'YTD' | 'ALL';
 };
 
 type CategoryRef = {
-  categoryId: string;
-  subcategoryId: string | null;
+	categoryId: string;
+	subcategoryId: string | null;
 };
 
 type FinanceCategory = {
-  id: string;
-  parentId: string | null;
-  type: CategoryType;
-  name: string;
-  icon: string | null;
-  color: string | null;
-  order: number;
-  archived: boolean;
+	id: string;
+	parentId: string | null;
+	type: CategoryType;
+	name: string;
+	icon: string | null;
+	color: string | null;
+	order: number;
+	archived: boolean;
 };
 
 type OpeningInvestment = CategoryRef & { id: string; amount: Money };
 type OpeningBalance = {
-  startPeriod: Period;
-  cash: Money;
-  investments: OpeningInvestment[];
+	startPeriod: Period;
+	cash: Money;
+	investments: OpeningInvestment[];
 };
 
 type Entry = CategoryRef & {
-  amount: Money;
-  comment: string | null;
+	amount: Money;
+	comment: string | null;
 } & (
-  | { type: CategoryType }
-  | { type: 'investmentWithdrawal'; withdrawnCapital: Money }
-);
+		| { type: CategoryType }
+		| { type: 'investmentWithdrawal'; withdrawnCapital: Money }
+	);
 
 type FinanceTransaction = {
-  id: string;
-  period: Period;
-  createdAt: string;
-  updatedAt: string;
+	id: string;
+	period: Period;
+	createdAt: string;
+	updatedAt: string;
 } & (
-  | (Entry & {
-      status: 'planned' | 'completed';
-      recurringTransactionId: string | null;
-    })
-  | {
-      type: 'adjustment';
-      amount: Money;
-      comment: string | null;
-      status: 'completed';
-      recurringTransactionId: null;
-    }
+	| (Entry & {
+			status: 'planned' | 'completed';
+			recurringTransactionId: string | null;
+	  })
+	| {
+			type: 'adjustment';
+			amount: Money;
+			comment: string | null;
+			status: 'completed';
+			recurringTransactionId: null;
+	  }
 );
 
 type RecurringTransaction = Entry & {
-  id: string;
-  startPeriod: Period;
-  endPeriod: Period | null;
-  intervalMonths: number;
-  excludedPeriods: Period[];
-  active: boolean;
+	id: string;
+	startPeriod: Period;
+	endPeriod: Period | null;
+	intervalMonths: number;
+	excludedPeriods: Period[];
+	active: boolean;
 };
 ```
 

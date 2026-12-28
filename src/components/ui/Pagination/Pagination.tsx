@@ -40,9 +40,8 @@ const Pagination: FC<PaginationProps> = ({
 							onClick={() => handlePageChange(page - 1)}
 							disabled={page === 1}
 							data-testid="left"
-						>
-							<ChevronLeftIcon className="h-5 w-5" />
-						</Button>
+							icon={<ChevronLeftIcon aria-hidden="true" />}
+						/>
 					</div>
 
 					<div className="w-20">
@@ -65,9 +64,8 @@ const Pagination: FC<PaginationProps> = ({
 							onClick={() => handlePageChange(page + 1)}
 							disabled={page === numberOfPages}
 							data-testid="right"
-						>
-							<ChevronRightIcon className="h-5 w-5" />
-						</Button>
+							icon={<ChevronRightIcon aria-hidden="true" />}
+						/>
 					</div>
 				</div>
 			)}

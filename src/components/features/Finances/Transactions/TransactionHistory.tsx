@@ -1,5 +1,6 @@
 import type { FinanceData, FinanceTransaction } from '@interfaces/finance';
 import { Button } from '@components/ui/Buttons';
+import { useConfirmation } from '@components/ui/ConfirmationModal';
 import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
@@ -14,6 +15,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { cashChange } from '../financeSelectors';
 import { getWalletMonth } from '../FinanceSession';
+import { formatFinanceMonth } from '../formatFinanceDate';
 import {
 	monthAt,
 	monthIndex,
@@ -39,11 +41,11 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 	const [page, setPage] = useState(1);
 	const [editing, setEditing] = useState<FinanceTransaction | null>(null);
 	const [failed, setFailed] = useState(false);
-	const [revealed, setRevealed] = useState(false);
 	const [deleting, setDeleting] = useState<FinanceTransaction | null>(null);
 	const [through, setThrough] = useState(() =>
 		monthAt(Math.min(119999, monthIndex(getWalletMonth()) + 11))
 	);
+	const confirm = useConfirmation();
 	const series = useChangeRecurring();
 	const change = useChangeTransactions();
 	useReturnFocus(Boolean(editing || deleting));
@@ -63,24 +65,23 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 		1,
 		Math.min(page, Math.ceil(items.length / PAGE_SIZE))
 	);
-	const hidden = wallet.settings.hideAmounts && !revealed;
 	const money = (amount: number) =>
-		hidden
-			? '••••'
-			: format.number(amount / 100, { style: 'currency', currency: 'PLN' });
+		format.number(amount / 100, { style: 'currency', currency: 'PLN' });
 
-	const handleDelete = (entry: FinanceTransaction) => {
+	const handleDelete = async (entry: FinanceTransaction) => {
 		if (entry.recurringTransactionId && entry.status === 'planned') {
 			setDeleting(entry);
 			return;
 		}
 		if (
-			window.confirm(
-				t('transactions.confirmDelete', {
-					period: entry.period,
+			await confirm({
+				title: t('transactions.deleteTitle'),
+				content: t('transactions.confirmDelete', {
+					period: formatFinanceMonth(entry.period),
 					amount: money(entry.amount)
-				})
-			)
+				}),
+				variant: 'delete'
+			})
 		) {
 			setFailed(
 				entry.recurringTransactionId
@@ -103,22 +104,44 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 			);
 		}
 	};
+	const handleExtend = async (months: number) => {
+		const next = monthAt(Math.min(119999, monthIndex(through) + months));
+		if (
+			await confirm({
+				title: t('recurring.extendTitle'),
+				content: t('recurring.confirmExtend', {
+					period: formatFinanceMonth(next)
+				})
+			})
+		) {
+			setThrough(next);
+			setPage(1);
+		}
+	};
 	return (
 		<div className="space-y-4">
 			{wallet.recurringTransactions.length > 0 && (
 				<div className="flex flex-wrap items-center gap-3">
-					<span>{t('recurring.through', { period: through })}</span>
+					<span>
+						{t('recurring.through', { period: formatFinanceMonth(through) })}
+					</span>
 					{through < '9999-12' && (
-						<Button
-							size="small"
-							className="max-w-max"
-							onClick={() => {
-								setThrough(monthAt(Math.min(119999, monthIndex(through) + 12)));
-								setPage(1);
-							}}
-						>
-							{t('recurring.more')}
-						</Button>
+						<>
+							<Button
+								size="small"
+								className="max-w-max"
+								onClick={() => handleExtend(1)}
+							>
+								{t('recurring.moreMonth')}
+							</Button>
+							<Button
+								size="small"
+								className="max-w-max"
+								onClick={() => handleExtend(12)}
+							>
+								{t('recurring.more')}
+							</Button>
+						</>
 					)}
 				</div>
 			)}
@@ -136,17 +159,8 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 					as="h3"
 					title={t('transactions.count', { count: items.length })}
 				/>
-				{wallet.settings.hideAmounts && (
-					<Button
-						className="max-w-max"
-						size="small"
-						onClick={() => setRevealed((value) => !value)}
-					>
-						{t(revealed ? 'config.conceal' : 'config.reveal')}
-					</Button>
-				)}
 			</div>
-			<TransactionSummary entries={items} hidden={hidden} />
+			<TransactionSummary entries={items} />
 			{failed && <p role="alert">{t('config.failed')}</p>}
 			{!items.length && (
 				<p className="py-5 text-center">
@@ -166,7 +180,8 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 									]
 										.filter(Boolean)
 										.join(' / ');
-						const label = entry.comment || category || entry.period;
+						const label =
+							entry.comment || category || formatFinanceMonth(entry.period);
 						return (
 							<li
 								key={entry.id}
@@ -174,7 +189,7 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 							>
 								<div>
 									<time dateTime={entry.period} className="font-bold">
-										{entry.period}
+										{formatFinanceMonth(entry.period)}
 									</time>
 									<div className="text-sm">
 										{t(`transactions.${entry.status}`)}
@@ -215,7 +230,6 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 											size="fit"
 											className="size-9!"
 											variant="secondary"
-											disabled={hidden}
 											aria-label={t('config.edit', { name: label })}
 											icon={<PencilSquareIcon />}
 											onClick={() => setEditing(entry)}
@@ -247,7 +261,7 @@ export const TransactionHistory = ({ wallet, canEdit }: Props) => {
 							<Header
 								as="h3"
 								title={t('transactions.confirmDelete', {
-									period: deleting.period,
+									period: formatFinanceMonth(deleting.period),
 									amount: money(deleting.amount)
 								})}
 								className="pr-10"

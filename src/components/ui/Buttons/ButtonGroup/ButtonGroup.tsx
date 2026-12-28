@@ -14,6 +14,7 @@ type Props<Value extends string> = {
 	value: NoInfer<Value>;
 	size?: Exclude<keyof typeof sizes, 'fit'>;
 	fullWidth?: boolean;
+	bordered?: boolean;
 } & (
 	| { items: readonly (Item<Value> & { href: string })[]; onChange?: never }
 	| {
@@ -28,13 +29,15 @@ const ButtonGroup = <const Value extends string>({
 	value,
 	size = 'default',
 	fullWidth = false,
+	bordered = false,
 	onChange
 }: Props<Value>) => {
 	const group = (
 		<div
 			className={cx(
 				'flex max-w-full flex-wrap overflow-hidden rounded bg-pistachio',
-				fullWidth ? 'w-full' : 'w-fit'
+				fullWidth ? 'w-full' : 'w-fit',
+				bordered && 'border border-green-dark'
 			)}
 		>
 			{items.map((item) => {
@@ -42,8 +45,9 @@ const ButtonGroup = <const Value extends string>({
 				const Icon = item.icon;
 				const classes = cx(
 					'relative inline-flex max-w-full shrink-0 cursor-pointer items-center justify-center gap-3 wrap-anywhere transition disabled:cursor-not-allowed disabled:opacity-50',
-					'before:absolute before:inset-y-0 before:-left-px before:w-px before:bg-green',
-					'after:absolute after:inset-x-0 after:-top-px after:h-px after:bg-green',
+					'before:absolute before:inset-y-0 before:-left-px before:w-px',
+					'after:absolute after:inset-x-0 after:-top-px after:h-px',
+					'before:bg-green-dark after:bg-green-dark',
 					focusStyles,
 					'focus:ring-inset',
 					fullWidth && 'grow',

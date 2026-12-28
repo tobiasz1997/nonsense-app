@@ -3,7 +3,8 @@ import type {
 	FinanceCategory,
 	FinanceData
 } from '@interfaces/finance';
-import { Button } from '@components/ui/Buttons';
+import { Button, ButtonGroup } from '@components/ui/Buttons';
+import { useConfirmation } from '@components/ui/ConfirmationModal';
 import {
 	ArrowUpIcon,
 	ArrowDownIcon,
@@ -33,6 +34,7 @@ export const CategorySettings = ({ wallet }: { wallet: FinanceData }) => {
 	const [type, setType] = useState<CategoryType>('expense');
 	const [editing, setEditing] = useState<FinanceCategory | null>(null);
 	const [failed, setFailed] = useState(false);
+	const confirm = useConfirmation();
 	const save = useSaveSettings();
 	useReturnFocus(Boolean(editing));
 	const { categories } = wallet;
@@ -93,10 +95,14 @@ export const CategorySettings = ({ wallet }: { wallet: FinanceData }) => {
 			}))
 		);
 	};
-	const handleDelete = (item: FinanceCategory) => {
+	const handleDelete = async (item: FinanceCategory) => {
 		if (
 			!used.has(item.id) &&
-			window.confirm(t('confirmDelete', { name: item.name }))
+			(await confirm({
+				title: t('delete', { name: item.name }),
+				content: t('confirmDelete', { name: item.name }),
+				variant: 'delete'
+			}))
 		) {
 			commit(categories.filter((c) => c.id !== item.id));
 		}
@@ -184,32 +190,29 @@ export const CategorySettings = ({ wallet }: { wallet: FinanceData }) => {
 
 	return (
 		<div className="space-y-3 py-3">
-			<div className="flex flex-wrap gap-2">
-				{categoryTypes.map((key) => (
-					<Button
-						key={key}
-						size="small"
-						className="max-w-max"
-						variant={key === type ? 'primary' : 'secondary'}
-						aria-pressed={key === type}
-						onClick={() => setType(key)}
-					>
-						{t(`types.${key}`)}
-					</Button>
-				))}
-			</div>
+			<ButtonGroup
+				bordered
+				size="small"
+				aria-label={t('categories')}
+				value={type}
+				onChange={setType}
+				items={categoryTypes.map((value) => ({
+					value,
+					label: t(`types.${value}`)
+				}))}
+			/>
 			{roots.map((item, index) => {
 				const children = groups.get(item.id) ?? [];
 				return (
 					<div
 						key={item.id}
 						className={cx(
-							'rounded-lg bg-white/70 px-3 dark:bg-zinc-700',
+							'rounded-lg bg-sage px-3 dark:bg-zinc-700',
 							item.archived && 'border border-dashed'
 						)}
 					>
 						{renderRow(item, index, roots)}
-						<details className="group pb-2">
+						<details className="group py-2">
 							<summary className="flex cursor-pointer items-center gap-1 text-sm font-bold">
 								<ChevronRightIcon
 									aria-hidden="true"

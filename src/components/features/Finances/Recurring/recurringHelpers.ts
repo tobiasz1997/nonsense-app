@@ -8,7 +8,7 @@ import { v5 } from 'uuid';
 
 export type SeriesChange =
 	| { kind: 'save'; template: Series; today: string }
-	| { kind: 'pause' | 'resume' | 'end'; id: string; today: string }
+	| { kind: 'pause' | 'resume' | 'end' | 'restore'; id: string; today: string }
 	| {
 			kind: 'update' | 'remove';
 			entry: FinanceTransaction;
@@ -189,6 +189,21 @@ export const applySeriesChange = (
 	}
 	if (change.kind === 'end') {
 		return stop(series.pausedFrom ?? change.today);
+	}
+	if (change.kind === 'restore') {
+		const ended =
+			series.ended ||
+			Boolean(series.endPeriod && series.endPeriod < change.today);
+		if (!ended) {
+			return null;
+		}
+		return replace({
+			...series,
+			active: true,
+			ended: false,
+			pausedFrom: null,
+			endPeriod: null
+		});
 	}
 	// Preserve earlier plans when changing the template, including its cadence.
 	const freezeBefore = (cutoff: string) => {

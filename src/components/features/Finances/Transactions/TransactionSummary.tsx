@@ -4,10 +4,9 @@ import { cashChange } from '../financeSelectors';
 
 type Props = {
 	entries: Pick<FinanceTransaction, 'type' | 'amount' | 'status'>[];
-	hidden: boolean;
 };
 
-export const TransactionSummary = ({ entries, hidden }: Props) => {
+export const TransactionSummary = ({ entries }: Props) => {
 	const t = useTranslations('finances.transactions');
 	const format = useFormatter();
 	const totals = {
@@ -37,15 +36,13 @@ export const TransactionSummary = ({ entries, hidden }: Props) => {
 	return (
 		<dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
 			{Object.entries(totals).map(([key, amount]) => (
-				<div key={key} className="rounded-lg bg-white/75 p-3 dark:bg-zinc-700">
+				<div key={key} className="rounded-lg bg-sage p-3 dark:bg-zinc-700">
 					<dt className="text-sm">{t(`totals.${key}`)}</dt>
 					<dd className="wrap-anywhere text-lg font-bold tabular-nums">
-						{hidden
-							? '••••'
-							: format.number(amount / 100, {
-									style: 'currency',
-									currency: 'PLN'
-								})}
+						{format.number(amount / 100, {
+							style: 'currency',
+							currency: 'PLN'
+						})}
 					</dd>
 				</div>
 			))}

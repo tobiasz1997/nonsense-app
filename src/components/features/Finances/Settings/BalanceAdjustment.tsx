@@ -1,5 +1,6 @@
 import type { FinanceData } from '@interfaces/finance';
 import { Button } from '@components/ui/Buttons';
+import FormCalendarInput from '@components/ui/FormCalendarInput';
 import FormInput from '@components/ui/FormInput';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
@@ -79,7 +80,7 @@ export const BalanceAdjustment = ({ wallet }: { wallet: FinanceData }) => {
 		>
 			<p>{t('adjustmentHint')}</p>
 			<div className="grid gap-3 sm:grid-cols-2">
-				<FormInput
+				<FormCalendarInput
 					type="month"
 					label={t('period')}
 					min={wallet.openingBalance.startPeriod}

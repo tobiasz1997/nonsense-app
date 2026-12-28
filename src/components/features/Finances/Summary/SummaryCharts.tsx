@@ -1,8 +1,11 @@
+import { Button } from '@components/ui/Buttons';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
+import { colorList } from '@utils/lists/color-list';
 import cx from 'classnames';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { Month, Slice } from './summarySelectors';
+import { formatFinanceMonth } from '../formatFinanceDate';
 import { useSummaryFormat } from './useSummaryFormat';
 
 type Props = {
@@ -11,17 +14,7 @@ type Props = {
 	kind: 'flows' | 'wealth' | 'rate';
 };
 type Point = { period: string; values: (number | null)[] };
-const palette = [
-	'#0d9488',
-	'#e87928',
-	'#6366f1',
-	'#db2777',
-	'#65a30d',
-	'#0284c7',
-	'#a855f7',
-	'#ca8a04'
-];
-const card = 'min-w-0 rounded-xl bg-white p-4 shadow-sm dark:bg-zinc-800';
+const card = 'min-w-0 rounded-xl bg-pistachio p-4 shadow-sm dark:bg-zinc-800';
 const width = 540;
 const height = 185;
 
@@ -44,7 +37,7 @@ export const Timeline = ({ months, opening, kind }: Props) => {
 	const points: Point[] =
 		kind === 'wealth'
 			? [opening, ...months].map((m) => ({
-					period: m.period || t('config.opening'),
+					period: m.period,
 					values: [m.balance, m.invested, m.capital]
 				}))
 			: months.map((m) => ({
@@ -62,6 +55,8 @@ export const Timeline = ({ months, opening, kind }: Props) => {
 	const y = (value: number) => height - ((value - low) / span) * height;
 	const active = selected ?? points.length - 1;
 	const point = points[active];
+	const periodLabel = (period: string) =>
+		period ? formatFinanceMonth(period) : t('config.opening');
 	const tick = (v: number) =>
 		kind === 'rate'
 			? percent(v)
@@ -119,7 +114,7 @@ export const Timeline = ({ months, opening, kind }: Props) => {
 						{labels.map((label, j) => {
 							const barWidth = Math.min(step * 0.25, 26);
 							return (
-								<g key={label} fill={palette[j]}>
+								<g key={label} fill={colorList[j]}>
 									{!bars && (
 										<path
 											d={points
@@ -137,7 +132,7 @@ export const Timeline = ({ months, opening, kind }: Props) => {
 												})
 												.join(' ')}
 											fill="none"
-											stroke={palette[j]}
+											stroke={colorList[j]}
 											strokeWidth="3"
 											strokeLinejoin="round"
 										/>
@@ -181,7 +176,7 @@ export const Timeline = ({ months, opening, kind }: Props) => {
 							>
 								<title>
 									{[
-										p.period,
+										periodLabel(p.period),
 										...labels.map(
 											(label, j) =>
 												label +
@@ -196,32 +191,36 @@ export const Timeline = ({ months, opening, kind }: Props) => {
 						))}
 					</svg>
 					<div className="flex justify-between gap-1 text-xs">
-						<span>{points[0].period}</span>
-						{points.length > 1 && <span>{points.at(-1)?.period}</span>}
+						<span>{periodLabel(points[0].period)}</span>
+						{points.length > 1 && (
+							<span>{periodLabel(points[points.length - 1].period)}</span>
+						)}
 					</div>
-					<div className="mt-3 rounded-lg bg-pistachio p-2 dark:bg-zinc-700">
+					<div className="mt-3 rounded-lg bg-sage p-2 dark:bg-zinc-700">
 						<div className="flex items-center justify-between">
-							<button
+							<Button
 								type="button"
-								className="rounded p-2 disabled:opacity-30"
+								size="small"
+								variant="primary"
+								className="w-auto! px-2!"
+								icon={<ChevronLeftIcon aria-hidden="true" />}
 								aria-label={t('summary.previous')}
 								disabled={!active}
 								onClick={() => setSelected(active - 1)}
-							>
-								<ChevronLeftIcon className="size-4" />
-							</button>
-							<strong>{point.period}</strong>
-							<button
+							/>
+							<strong>{periodLabel(point.period)}</strong>
+							<Button
 								type="button"
-								className="rounded p-2 disabled:opacity-30"
+								size="small"
+								variant="primary"
+								className="w-auto! px-2!"
+								icon={<ChevronRightIcon aria-hidden="true" />}
 								aria-label={t('summary.next')}
 								disabled={active === points.length - 1}
 								onClick={() => setSelected(active + 1)}
-							>
-								<ChevronRightIcon className="size-4" />
-							</button>
+							/>
 						</div>
-						<dl aria-live="polite" className="space-y-1 px-2 text-sm">
+						<dl aria-live="polite" className="space-y-1 px-2 pt-2 text-sm">
 							{labels.map((label, j) => (
 								<div
 									key={label}
@@ -287,7 +286,7 @@ export const CategoryChart = ({
 								r="46"
 								fill="none"
 								pathLength="100"
-								stroke={palette[i % palette.length]}
+								stroke={colorList[i % colorList.length]}
 								strokeWidth={selected === i ? 19 : 14}
 								strokeDasharray={size + ' ' + (100 - size)}
 								strokeDashoffset={-offset}
@@ -327,7 +326,7 @@ export const CategoryChart = ({
 									onFocus={() => setSelected(i)}
 									className={cx(
 										'flex w-full flex-wrap justify-between gap-1 rounded px-2 py-1 text-left text-sm',
-										i === selected && 'bg-pistachio dark:bg-zinc-700'
+										i === selected && 'bg-sage dark:bg-zinc-700'
 									)}
 								>
 									<span className="wrap-anywhere">
@@ -351,6 +350,6 @@ export const CategoryChart = ({
 
 const Dot = ({ index }: { index: number }) => (
 	<svg aria-hidden="true" className="mr-2 inline size-3" viewBox="0 0 10 10">
-		<circle cx="5" cy="5" r="5" fill={palette[index % palette.length]} />
+		<circle cx="5" cy="5" r="5" fill={colorList[index % colorList.length]} />
 	</svg>
 );

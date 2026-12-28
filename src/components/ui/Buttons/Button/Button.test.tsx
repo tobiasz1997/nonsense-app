@@ -106,6 +106,19 @@ describe('Button', () => {
 		expect(handleClick).toHaveBeenCalledTimes(1);
 	});
 
+	it('renders the icon without reserving space for an absent label', () => {
+		const { rerender } = render(
+			<Button icon={<CheckIcon data-testid="icon" />} aria-label="Confirm" />
+		);
+		const iconWrapper = screen.getByTestId('icon').parentElement;
+		expect(iconWrapper?.nextElementSibling).toBeNull();
+
+		rerender(<Button icon={<CheckIcon data-testid="icon" />}>Confirm</Button>);
+		expect(
+			screen.getByTestId('icon').parentElement?.nextElementSibling
+		).toHaveTextContent('Confirm');
+	});
+
 	it('blocks the button while an asynchronous click is pending', async () => {
 		const user = userEvent.setup();
 		const handleClick = vi.fn(

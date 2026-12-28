@@ -14,9 +14,10 @@ const meta = {
 	component: ButtonGroup,
 	tags: ['autodocs'],
 	parameters: { layout: 'padded' },
-	args: { fullWidth: false },
+	args: { fullWidth: false, bordered: false },
 	argTypes: {
 		fullWidth: { control: 'boolean' },
+		bordered: { control: 'boolean' },
 		size: { control: 'select', options: ['default', 'small'] },
 		items: { control: false },
 		onChange: { control: false }
@@ -55,8 +56,8 @@ export const Buttons: Story = {
 		items: ranges,
 		onChange: () => {}
 	},
-	render: ({ size, fullWidth }) => (
-		<RangeSelector size={size} fullWidth={fullWidth} />
+	render: ({ size, fullWidth, bordered }) => (
+		<RangeSelector size={size} fullWidth={fullWidth} bordered={bordered} />
 	)
 };
 
@@ -86,10 +87,12 @@ export const WrappedLinks: Story = {
 
 const RangeSelector = ({
 	size,
-	fullWidth
+	fullWidth,
+	bordered
 }: {
 	size?: 'small' | 'default';
 	fullWidth?: boolean;
+	bordered?: boolean;
 }) => {
 	const [range, setRange] = useState<(typeof ranges)[number]['value']>('3M');
 	return (
@@ -97,6 +100,7 @@ const RangeSelector = ({
 			aria-label="Chart range"
 			size={size}
 			fullWidth={fullWidth}
+			bordered={bordered}
 			items={ranges}
 			value={range}
 			onChange={setRange}

@@ -39,7 +39,7 @@ export default function UserPanel() {
 	};
 
 	const handleSignOut = async () => {
-		if (!confirmSignOut()) {
+		if (!(await confirmSignOut())) {
 			return;
 		}
 		setHasError(false);

@@ -87,8 +87,7 @@ const OptionsListItem: FC<Props> = ({ option }) => {
 										setColor({ color: event.target?.value, id: option.id })
 									)
 								}
-								dimension="custom"
-								className="h-[24px]"
+								dimension="small"
 							/>
 							<Button
 								icon={<TrashIcon />}

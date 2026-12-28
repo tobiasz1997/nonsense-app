@@ -1,11 +1,8 @@
 import type { FinanceState } from '@store/slices/finances.slice';
-import type { PropsWithChildren } from 'react';
-import { Button } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
 import Header from '@components/ui/Header';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { WalletPanel } from '../WalletPanel';
 import { BalanceAdjustment } from './BalanceAdjustment';
@@ -33,14 +30,10 @@ export const FinanceSettings = () => {
 					<CategorySettings wallet={wallet} />
 				</ExpansionPanel>
 				<ExpansionPanel label={t('config.opening')}>
-					<PrivateAmounts hidden={wallet.settings.hideAmounts}>
-						<OpeningBalanceForm wallet={wallet} />
-					</PrivateAmounts>
+					<OpeningBalanceForm wallet={wallet} />
 				</ExpansionPanel>
 				<ExpansionPanel label={t('config.adjustment')}>
-					<PrivateAmounts hidden={wallet.settings.hideAmounts}>
-						<BalanceAdjustment wallet={wallet} />
-					</PrivateAmounts>
+					<BalanceAdjustment wallet={wallet} />
 				</ExpansionPanel>
 				<ExpansionPanel label={t('config.preferences')}>
 					<Preferences settings={wallet.settings} />
@@ -52,27 +45,5 @@ export const FinanceSettings = () => {
 				</ExpansionPanel>
 			</CustomBox>
 		</div>
-	);
-};
-
-const PrivateAmounts = ({
-	hidden,
-	children
-}: PropsWithChildren<{ hidden: boolean }>) => {
-	const t = useTranslations('finances.config');
-	const [visible, setVisible] = useState(false);
-	return (
-		<>
-			{hidden && (
-				<Button
-					className="max-w-max"
-					size="small"
-					onClick={() => setVisible((value) => !value)}
-				>
-					{t(visible ? 'conceal' : 'reveal')}
-				</Button>
-			)}
-			<div hidden={hidden && !visible}>{children}</div>
-		</>
 	);
 };

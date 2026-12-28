@@ -1,6 +1,7 @@
 import { FinanceSession } from '@components/features/Finances/FinanceSession';
 import LayoutFull from '@components/layouts/LayoutFull';
 import LayoutMinimal from '@components/layouts/LayoutMinimal';
+import { ConfirmationProvider } from '@components/ui/ConfirmationModal';
 import { LayoutType } from '@interfaces/layoutType';
 import { appRoutes, financeRoutes } from '@routes/app.routes';
 import { createFinanceStore } from '@store/store';
@@ -58,7 +59,9 @@ const Layout: FC<PropsWithChildren<Props>> = (props) => {
 			<Head>
 				<title>{`Nonsense App - ${pageTitle}`}</title>
 			</Head>
-			<FinanceSession store={financeStore}>{layout()}</FinanceSession>
+			<ConfirmationProvider>
+				<FinanceSession store={financeStore}>{layout()}</FinanceSession>
+			</ConfirmationProvider>
 		</>
 	);
 };

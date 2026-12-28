@@ -1,6 +1,7 @@
 import type { FinanceData } from '@interfaces/finance';
 import type { createFinanceStore } from '@store/store';
 import type { PropsWithChildren } from 'react';
+import { useConfirmation } from '@components/ui/ConfirmationModal';
 import { encryptWallet, WalletError } from '@crypto/financeCrypto';
 import {
 	openWallet,
@@ -17,7 +18,9 @@ type Session = ReturnType<typeof createWalletSession>;
 export type WalletBackup = { token: string; confirm: () => void };
 
 const SessionContext = createContext<Session | null>(null);
-export const FinanceSignOutContext = createContext<() => boolean>(() => true);
+export const FinanceSignOutContext = createContext<() => Promise<boolean>>(
+	async () => true
+);
 
 export const getWalletMonth = () =>
 	new Intl.DateTimeFormat('sv-SE', {
@@ -32,6 +35,7 @@ export const FinanceSession = ({
 }: PropsWithChildren<{ store: Store }>) => {
 	const t = useTranslations('finances');
 	const session = useMemo(() => createWalletSession(store), [store]);
+	const confirm = useConfirmation();
 
 	useEffect(() => {
 		const warn = (event: BeforeUnloadEvent) => {
@@ -55,8 +59,15 @@ export const FinanceSession = ({
 		};
 	}, [store]);
 
-	const handleSignOut = () => {
-		if (store.getState().dirty && !window.confirm(t('discard'))) {
+	const handleSignOut = async () => {
+		if (
+			store.getState().dirty &&
+			!(await confirm({
+				title: t('signOutTitle'),
+				content: t('discard'),
+				variant: 'delete'
+			}))
+		) {
 			return false;
 		}
 		session.close();

@@ -1,5 +1,6 @@
 import type { FinanceState } from '@store/slices/finances.slice';
 import { Button } from '@components/ui/Buttons';
+import { useConfirmation } from '@components/ui/ConfirmationModal';
 import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
@@ -20,6 +21,7 @@ import type { WalletBackup } from './FinanceSession';
 import type { WalletMode } from './WalletForm';
 import { selectFinanceMonths } from './financeSelectors';
 import { getWalletMonth, useFinanceSession } from './FinanceSession';
+import { formatFinanceDate, formatFinanceMonth } from './formatFinanceDate';
 import { WalletForm } from './WalletForm';
 
 export const WalletPanel = ({
@@ -35,14 +37,23 @@ export const WalletPanel = ({
 	const [backup, setBackup] = useState<WalletBackup | null>(null);
 	const [message, setMessage] = useState('');
 	const [busy, setBusy] = useState(false);
+	const confirm = useConfirmation();
 	const session = useFinanceSession();
 	const wallet = useSelector((state: FinanceState) => state.wallet);
 	const owner = useSelector((state: FinanceState) => state.owner);
 	const dirty = useSelector((state: FinanceState) => state.dirty);
 	const lastExport = useSelector((state: FinanceState) => state.lastExport);
+	const lastExportDate = lastExport ? new Date(lastExport) : null;
 	useReturnFocus(Boolean(mode || backup));
-	const handleClose = () => {
-		if (!dirty || window.confirm(t('discard'))) {
+	const handleClose = async () => {
+		if (
+			!dirty ||
+			(await confirm({
+				title: t('close'),
+				content: t('discard'),
+				variant: 'delete'
+			}))
+		) {
 			session.close();
 			setMessage('');
 		}
@@ -107,14 +118,16 @@ export const WalletPanel = ({
 							{showUnsaved && dirty && (
 								<p className="font-bold">{t('unsaved')}</p>
 							)}
-							{lastExport && (
+							{lastExportDate && (
 								<p>
 									{t('lastExport', {
-										time: format.dateTime(new Date(lastExport), {
-											dateStyle: 'short',
-											timeStyle: 'medium',
-											timeZone: 'Europe/Warsaw'
-										})
+										time: [
+											formatFinanceDate(lastExportDate),
+											format.dateTime(lastExportDate, {
+												timeStyle: 'medium',
+												timeZone: 'Europe/Warsaw'
+											})
+										].join(' ')
 									})}
 								</p>
 							)}
@@ -245,25 +258,20 @@ const WalletOverview = () => {
 		<div className="space-y-3">
 			<p>
 				{t('overview', {
-					period,
-					start: wallet.openingBalance.startPeriod,
+					period: formatFinanceMonth(period),
+					start: formatFinanceMonth(wallet.openingBalance.startPeriod),
 					count: wallet.transactions.length
 				})}
 			</p>
 			<dl className="grid gap-2 sm:grid-cols-3">
 				{(['balance', 'invested', 'capital'] as const).map((key) => (
-					<div
-						key={key}
-						className="rounded-lg bg-white/70 p-3 dark:bg-zinc-700"
-					>
+					<div key={key} className="rounded-lg bg-sage p-3 dark:bg-zinc-700">
 						<dt className="text-sm">{t(key)}</dt>
 						<dd className="wrap-anywhere font-bold tabular-nums">
-							{wallet.settings.hideAmounts
-								? '••••'
-								: format.number(month[key] / 100, {
-										style: 'currency',
-										currency: 'PLN'
-									})}
+							{format.number(month[key] / 100, {
+								style: 'currency',
+								currency: 'PLN'
+							})}
 						</dd>
 					</div>
 				))}

@@ -82,13 +82,11 @@ const Button: FC<ButtonHTMLAttributes<HTMLButtonElement> & Props> = ({
 										null
 									)}
 								</span>
-								<span
-									className={cx('flex w-full justify-center', {
-										'pl-3': icon && props.children
-									})}
-								>
-									{props.children}
-								</span>
+								{props.children != null && (
+									<span className="flex w-full justify-center pl-3">
+										{props.children}
+									</span>
+								)}
 							</>
 						) : (
 							<span>{props.children}</span>

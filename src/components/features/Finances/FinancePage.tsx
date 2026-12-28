@@ -1,4 +1,5 @@
 import type { FinanceState } from '@store/slices/finances.slice';
+import type { ReactNode } from 'react';
 import { ButtonGroup } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import Header from '@components/ui/Header';
@@ -54,12 +55,122 @@ const FinancePage = ({ section }: Props) => {
 		return <Loader />;
 	}
 
+	const openWalletStatus = signedIn ? 'owner' : 'readOnly';
+
+	const renderWalletMessage = () => {
+		if (closed) {
+			return (
+				<>
+					<p>{t(signedIn ? 'ownerHint' : 'guestHint')}</p>
+					{!signedIn && (
+						<Link
+							href={{
+								pathname: '/login',
+								query: { callbackUrl: financeRoutes[section] }
+							}}
+							className="inline-flex items-center gap-3 rounded-lg bg-green-dark px-5 py-3 font-bold text-yellow hover:bg-green-dark/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+						>
+							<Image src="/microsoft.svg" alt="" width={20} height={20} />
+							{t('signIn')}
+						</Link>
+					)}
+				</>
+			);
+		}
+		return (
+			<Link className="underline" href={financeRoutes.summary}>
+				{t('sections.summary')}
+			</Link>
+		);
+	};
+
+	const renderWalletPrompt = () => (
+		<CustomBox className="py-10 text-center dark:bg-zinc-800! sm:py-14">
+			<div className="mx-auto flex max-w-xl flex-col items-center gap-4">
+				<WalletIcon
+					aria-hidden="true"
+					className="size-12 text-green-dark dark:text-yellow"
+				/>
+				<Header
+					as="h2"
+					title={restricted ? t('restricted') : t(`sections.${section}`)}
+				/>
+				{renderWalletMessage()}
+				{!restricted && <WalletPanel />}
+			</div>
+		</CustomBox>
+	);
+
+	const renderTransactionSection = (content: ReactNode) => {
+		const header = (
+			<div className="flex flex-wrap items-center justify-between gap-2">
+				<Header as="h2" title={t(`sections.${section}`)} />
+				{dirty && (
+					<Link
+						className="text-sm font-bold underline"
+						href={financeRoutes.summary}
+					>
+						{t('unsaved')}
+					</Link>
+				)}
+			</div>
+		);
+
+		return (
+			<CustomBox
+				key={revision}
+				className="space-y-4 max-sm:p-3 dark:bg-zinc-800!"
+				header={header}
+			>
+				{content}
+			</CustomBox>
+		);
+	};
+
+	const renderContent = () => {
+		if (closed || restricted) {
+			return renderWalletPrompt();
+		}
+		switch (section) {
+			case 'add':
+				return renderTransactionSection(<TransactionForm wallet={wallet} />);
+			case 'history':
+				return renderTransactionSection(
+					<TransactionHistory wallet={wallet} canEdit={signedIn} />
+				);
+			case 'recurring':
+				return renderTransactionSection(
+					<RecurringList wallet={wallet} canEdit={signedIn} />
+				);
+			case 'settings':
+				return <FinanceSettings />;
+			case 'summary':
+				return (
+					<>
+						<FinanceSummary key={revision} wallet={wallet} />
+						<CustomBox
+							className="p-4! dark:bg-zinc-800!"
+							header={
+								<Header
+									as="h2"
+									title={t('config.management')}
+									className="mb-3"
+								/>
+							}
+						>
+							<WalletPanel showOverview={false} />
+						</CustomBox>
+					</>
+				);
+		}
+	};
+
 	return (
 		<div className="na-p-page space-y-5 text-green-dark dark:text-pistachio">
 			<Header title={t('title')}>
 				<span className="inline-flex items-center gap-2 text-sm font-bold">
 					<StatusIcon aria-hidden="true" className="size-4" />
-					{t(closed ? 'closed' : signedIn ? 'owner' : 'readOnly')}
+					{t(closed ? 'closed' : openWalletStatus)}
 				</span>
 			</Header>
 			<ButtonGroup
@@ -75,88 +186,7 @@ const FinancePage = ({ section }: Props) => {
 						label: t(`sections.${key}`)
 					}))}
 			/>
-			{wallet &&
-			!restricted &&
-			(section === 'add' ||
-				section === 'history' ||
-				section === 'recurring') ? (
-				<CustomBox
-					key={revision}
-					className="space-y-4 max-sm:p-3 dark:bg-zinc-800!"
-					header={
-						<div className="flex flex-wrap items-center justify-between gap-2">
-							<Header as="h2" title={t(`sections.${section}`)} />
-							{dirty && (
-								<Link
-									className="text-sm font-bold underline"
-									href={financeRoutes.summary}
-								>
-									{t('unsaved')}
-								</Link>
-							)}
-						</div>
-					}
-				>
-					{section === 'add' ? (
-						<TransactionForm wallet={wallet} />
-					) : section === 'recurring' ? (
-						<RecurringList wallet={wallet} canEdit={signedIn} />
-					) : (
-						<TransactionHistory wallet={wallet} canEdit={signedIn} />
-					)}
-				</CustomBox>
-			) : section === 'settings' && signedIn && !closed ? (
-				<FinanceSettings />
-			) : section === 'summary' && wallet ? (
-				<>
-					<FinanceSummary key={revision} wallet={wallet} />
-					<CustomBox
-						className="p-4! dark:bg-zinc-800!"
-						header={
-							<Header as="h2" title={t('config.management')} className="mb-3" />
-						}
-					>
-						<WalletPanel showOverview={false} />
-					</CustomBox>
-				</>
-			) : (
-				<CustomBox className="py-10 text-center dark:bg-zinc-800! sm:py-14">
-					<div className="mx-auto flex max-w-xl flex-col items-center gap-4">
-						<WalletIcon
-							aria-hidden="true"
-							className="size-12 text-green-dark dark:text-yellow"
-						/>
-						<Header
-							as="h2"
-							title={restricted ? t('restricted') : t(`sections.${section}`)}
-						/>
-						{closed ? (
-							<>
-								<p>{t(signedIn ? 'ownerHint' : 'guestHint')}</p>
-								{!signedIn && (
-									<Link
-										href={{
-											pathname: '/login',
-											query: { callbackUrl: financeRoutes[section] }
-										}}
-										className="inline-flex items-center gap-3 rounded-lg bg-green-dark px-5 py-3 font-bold text-yellow hover:bg-green-dark/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
-									>
-										<Image src="/microsoft.svg" alt="" width={20} height={20} />
-										{t('signIn')}
-									</Link>
-								)}
-							</>
-						) : restricted ? (
-							<Link className="underline" href={financeRoutes.summary}>
-								{t('sections.summary')}
-							</Link>
-						) : section !== 'summary' && section !== 'settings' ? (
-							<p>{t('upcoming')}</p>
-						) : null}
-						{!restricted && <WalletPanel />}
-					</div>
-				</CustomBox>
-			)}
+			{renderContent()}
 		</div>
 	);
 };

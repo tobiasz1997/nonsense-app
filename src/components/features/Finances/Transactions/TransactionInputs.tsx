@@ -3,11 +3,8 @@ import { Button } from '@components/ui/Buttons';
 import FormCheckbox from '@components/ui/FormCheckbox';
 import FormInput from '@components/ui/FormInput';
 import FormSelect from '@components/ui/FormSelect';
-import {
-	DocumentDuplicateIcon,
-	XMarkIcon,
-	PlusIcon
-} from '@heroicons/react/24/outline';
+import { PlusIcon } from '@heroicons/react/20/solid';
+import { DocumentDuplicateIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import cx from 'classnames';
 import { useTranslations } from 'next-intl';
 import { useFormContext } from 'react-hook-form';
@@ -67,33 +64,27 @@ export const TransactionInputs = ({
 		existing?.subcategoryId ?? undefined
 	);
 	const clearSubcategory = () => setValue(`${prefix}.subcategoryId`, '');
-	const cell = cx(
-		'min-w-0',
-		!template && !original && 'xl:table-cell xl:p-1 xl:align-top'
-	);
+	const isBatch = !template && !original;
+	const cell = 'min-w-0';
 	const addButton = (parent: string | null) => (
 		<Button
 			type="button"
-			size="fit"
 			variant="secondary"
-			className="w-8! shrink-0"
-			icon={<PlusIcon />}
+			className="w-auto! shrink-0"
 			aria-label={t(parent ? 'config.addChild' : 'config.addCategory')}
+			icon={<PlusIcon aria-hidden="true" />}
 			onClick={() => onAddCategory(parent)}
 		/>
 	);
 	return (
 		<tr
 			className={cx(
-				'grid gap-2 rounded-lg bg-white/40 p-3 sm:grid-cols-2 dark:bg-zinc-700/60',
-				!template &&
-					!original &&
-					'xl:table-row xl:bg-transparent xl:dark:bg-transparent'
+				'grid gap-2 sm:grid-cols-2',
+				isBatch
+					? 'rounded-lg bg-sage p-3 shadow-sm dark:bg-zinc-700'
+					: 'rounded-lg bg-sage p-3 dark:bg-zinc-700/60'
 			)}
 		>
-			{!template && !original && (
-				<td className="w-10 font-bold xl:px-2">{index + 1}</td>
-			)}
 			{isAdjustment ? (
 				<td className={cell}>{t('transactions.types.adjustment')}</td>
 			) : (
@@ -190,14 +181,17 @@ export const TransactionInputs = ({
 					/>
 				)}
 			</td>
-			<td className={cell}>
+			<td
+				className={cx(cell, isBatch && 'sm:col-span-2')}
+				colSpan={isBatch ? 2 : undefined}
+			>
 				<FormInput
 					label={t('transactions.comment')}
 					{...register(`${prefix}.comment`)}
 				/>
 			</td>
 			{!template && !isAdjustment && (
-				<td className="self-center xl:w-32 xl:px-1">
+				<td className="self-center">
 					<FormCheckbox
 						label={t('transactions.planned')}
 						{...register(`${prefix}.planned`)}
@@ -205,7 +199,7 @@ export const TransactionInputs = ({
 				</td>
 			)}
 			{!template && !original && (
-				<td className="self-center xl:w-20">
+				<td className="self-center">
 					<div className="flex justify-end gap-1">
 						<Button
 							type="button"
@@ -213,7 +207,7 @@ export const TransactionInputs = ({
 							className="size-9!"
 							variant="secondary"
 							aria-label={t('transactions.duplicate', { index: index + 1 })}
-							icon={<DocumentDuplicateIcon />}
+							icon={<DocumentDuplicateIcon aria-hidden="true" />}
 							onClick={onDuplicate}
 						/>
 						<Button
@@ -222,7 +216,7 @@ export const TransactionInputs = ({
 							className="size-9!"
 							variant="delete"
 							aria-label={t('transactions.remove', { index: index + 1 })}
-							icon={<XMarkIcon />}
+							icon={<XMarkIcon aria-hidden="true" />}
 							onClick={onRemove}
 						/>
 					</div>
