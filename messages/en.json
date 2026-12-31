@@ -137,7 +137,7 @@
 		"contact": "Privacy contact:",
 		"data": {
 			"title": "Data processing",
-			"content": "Microsoft Entra ID sign-in restricts access to private features. The application uses the account holder's name, email address, and account and organisation identifiers. The configured session lifetime is 8 hours. Access is restricted to the configured owner's account.\nThe finance module processes wallet contents in browser memory. The application allows encrypted backups to be saved and read using a file or token, with encryption taking place on the user's device. Finance features do not send wallet contents to the server. Wheel options are sent to the server only when using the wheel's token creation or reading feature, for encryption or decryption.\nWhere the GDPR applies, the basis for processing technical and account data to provide functionality, control access and maintain security is the controller's legitimate interests (Article 6(1)(f) GDPR)."
+			"content": "Microsoft Entra ID sign-in restricts access to private features. The application uses the account holder's name, email address, and account and organisation identifiers. The configured session lifetime is 8 hours. Access is restricted to the configured owner's account.\nThe finance module processes wallet contents in browser memory. The application allows encrypted backups to be saved and read using a file or token, with encryption taking place on the user's device. When the owner signs in, the app transfers the encrypted wallet through the server to Microsoft Azure Blob Storage. The password and decrypted data stay in the browser. Wheel options are sent to the server only when using the wheel's token creation or reading feature, for encryption or decryption.\nWhere the GDPR applies, the basis for processing technical and account data to provide functionality, control access and maintain security is the controller's legitimate interests (Article 6(1)(f) GDPR)."
 		},
 		"storage": {
 			"title": "Cookies and browser storage",
@@ -149,7 +149,7 @@
 		},
 		"retention": {
 			"title": "Data retention and deletion",
-			"content": "Locally stored data can be removed using the browser settings. Open wallet data remains in memory until the wallet or page session is closed. Backups saved to a file or copied as tokens remain under the user's control, and the user decides when to delete them.\nThe hosting provider may retain technical logs for service operation and security for the period configured in the hosting service and necessary for these purposes."
+			"content": "Locally stored data can be removed using the browser settings. Open wallet data remains in memory until the wallet or page session is closed. The wallet in Azure is stored until deleted. Deleted or overwritten data may be recoverable for 7 days. Backups saved to a file or copied as tokens remain under the user's control, and the user decides when to delete them.\nThe hosting provider may retain technical logs for service operation and security for the period configured in the hosting service and necessary for these purposes."
 		},
 		"rights": {
 			"title": "Your rights",
@@ -185,7 +185,7 @@
 		"readOnly": "Read only",
 		"restricted": "This section requires edit access",
 		"guestHint": "Guests have read-only access. You need a Microsoft account to create or edit a wallet.",
-		"ownerHint": "Open your wallet to view your data. The wallet password is separate from your Microsoft sign-in.",
+		"ownerHint": "New wallets and wallets opened from Azure are saved automatically. Files and tokens open locally.",
 		"signIn": "Sign in with Microsoft",
 		"create": "Create wallet",
 		"file": "Load file",
@@ -201,10 +201,10 @@
 		"showPassword": "Show password",
 		"passwordHint": "Use at least 8 characters. Choose a long, unique password. Without it, you cannot recover your data.",
 		"changeHint": "Export a new backup after changing your password. Older copies still require the previous password.",
-		"replace": "Replace the open wallet? All changes since your last export will be lost.",
+		"replace": "Replace the open wallet? Unsaved changes will be lost.",
 		"replaceTitle": "Replace wallet",
 		"signOutTitle": "Sign out",
-		"discard": "Your wallet contains changes that have not been exported. Close it and lose those changes?",
+		"discard": "Close the wallet with unsaved changes?",
 		"export": "Export",
 		"copy": "Copy token",
 		"download": "Download file",
@@ -212,7 +212,23 @@
 		"exportHint": "Download the file or save the token in a safe place. Both contain the same encrypted data.",
 		"copied": "Token copied. Save it outside the app.",
 		"downloadStarted": "Download started. Check that the file was saved.",
-		"unsaved": "Changes are in memory only. Export the wallet before leaving.",
+		"azure": "Open wallet from Azure",
+		"sync": {
+			"checking": "Checking Azure for a wallet…",
+			"failed": "Could not retrieve the wallet from Azure.",
+			"missing": "The wallet in Azure has been deleted.",
+			"saved": "Saved to Azure",
+			"saving": "Saving to Azure…",
+			"error": "Could not save to Azure. You can export a backup.",
+			"retry": "Retry",
+			"local": "Local wallet",
+			"localChanges": "Unsaved changes. Export a backup or save to Azure.",
+			"upload": "Save to Azure",
+			"overwrite": "Replace the wallet in Azure?",
+			"overwriteHint": "The open wallet will replace the copy in Azure. Future changes will be saved automatically.",
+			"conflict": "The wallet in Azure changed or was deleted. Saving is paused. You can export a local backup before choosing a version."
+		},
+		"unsaved": "Unsaved changes",
 		"lastExport": "Last export this session — {time}",
 		"overview": "As of {period} · Started {start} · Total transactions — {count}",
 		"balance": "Cash",

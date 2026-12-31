@@ -12,6 +12,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { createContext, useContext, useEffect, useMemo } from 'react';
 import { isFinanceData } from './financeValidators';
+import { useWalletSync } from './useWalletSync';
 
 type Store = ReturnType<typeof createFinanceStore>;
 type Session = ReturnType<typeof createWalletSession>;
@@ -36,6 +37,7 @@ export const FinanceSession = ({
 	const t = useTranslations('finances');
 	const session = useMemo(() => createWalletSession(store), [store]);
 	const confirm = useConfirmation();
+	useWalletSync(store, session.requireOwner);
 
 	useEffect(() => {
 		const warn = (event: BeforeUnloadEvent) => {
@@ -102,13 +104,19 @@ export const createWalletSession = (store: Store) => {
 		return { wallet, key: secret };
 	};
 	return {
-		open: (data: FinanceData, key: CryptoKey, created: boolean) => {
+		requireOwner,
+		open: (
+			data: FinanceData,
+			key: CryptoKey,
+			created: boolean,
+			etag?: string
+		) => {
 			const { owner } = store.getState();
 			if ((created && !owner) || !isFinanceData(data)) {
 				throw new WalletError('invalid');
 			}
 			secret = owner ? key : null;
-			store.dispatch(openWallet({ data, created }));
+			store.dispatch(openWallet({ data, created, etag }));
 		},
 		changePassword: (key: CryptoKey) => {
 			requireOwner();

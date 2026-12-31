@@ -25,7 +25,7 @@ import { FinanceSettings } from './Settings/FinanceSettings';
 import { FinanceSummary } from './Summary/FinanceSummary';
 import { TransactionForm } from './Transactions/TransactionForm';
 import { TransactionHistory } from './Transactions/TransactionHistory';
-import { WalletPanel } from './WalletPanel';
+import { WalletPanel, WalletSyncStatus } from './WalletPanel';
 
 type Section = keyof typeof financeRoutes;
 type Props = { section: Section };
@@ -43,7 +43,6 @@ const FinancePage = ({ section }: Props) => {
 	const { status } = useSession();
 	const signedIn = useSelector((state: FinanceState) => Boolean(state.owner));
 	const wallet = useSelector((state: FinanceState) => state.wallet);
-	const dirty = useSelector((state: FinanceState) => state.dirty);
 	const revision = useSelector((state: FinanceState) => state.walletRevision);
 	const closed = !wallet;
 	const StatusIcon = closed ? LockClosedIcon : LockOpenIcon;
@@ -102,19 +101,7 @@ const FinancePage = ({ section }: Props) => {
 	);
 
 	const renderTransactionSection = (content: ReactNode) => {
-		const header = (
-			<div className="flex flex-wrap items-center justify-between gap-2">
-				<Header as="h2" title={t(`sections.${section}`)} />
-				{dirty && (
-					<Link
-						className="text-sm font-bold underline"
-						href={financeRoutes.summary}
-					>
-						{t('unsaved')}
-					</Link>
-				)}
-			</div>
-		);
+		const header = <Header as="h2" title={t(`sections.${section}`)} />;
 
 		return (
 			<CustomBox
@@ -168,10 +155,13 @@ const FinancePage = ({ section }: Props) => {
 	return (
 		<div className="na-p-page space-y-5 text-green-dark dark:text-pistachio">
 			<Header title={t('title')}>
-				<span className="inline-flex items-center gap-2 text-sm font-bold">
-					<StatusIcon aria-hidden="true" className="size-4" />
-					{t(closed ? 'closed' : openWalletStatus)}
-				</span>
+				<div className="flex max-w-[55vw] flex-col items-end gap-1">
+					<span className="inline-flex items-center gap-2 text-sm font-bold">
+						<StatusIcon aria-hidden="true" className="size-4" />
+						{t(closed ? 'closed' : openWalletStatus)}
+					</span>
+					{wallet && signedIn && <WalletSyncStatus key={`sync-${revision}`} />}
+				</div>
 			</Header>
 			<ButtonGroup
 				fullWidth

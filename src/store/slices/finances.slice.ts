@@ -9,8 +9,17 @@ export type FinanceState = {
 	wallet: FinanceData | null;
 	owner: string | null;
 	dirty: boolean;
+	sync: 'local' | 'ready' | 'saving' | 'error' | 'conflict';
+	etag: string | null;
 	lastExport: string | null;
 	walletRevision: number;
+};
+
+type WalletOpen = { data: FinanceData; created: boolean; etag?: string };
+type WalletSync = {
+	sync: FinanceState['sync'];
+	etag?: string | null;
+	dirty?: boolean;
 };
 
 type TransactionChange =
@@ -35,6 +44,8 @@ export const initialFinanceState: FinanceState = {
 	wallet: null,
 	owner: null,
 	dirty: false,
+	sync: 'local',
+	etag: null,
 	lastExport: null,
 	walletRevision: 0
 };
@@ -43,17 +54,16 @@ const financesSlice = createSlice({
 	name: 'finances',
 	initialState: initialFinanceState,
 	reducers: {
-		openWallet: (
-			state,
-			{ payload }: PayloadAction<{ data: FinanceData; created: boolean }>
-		) => {
+		openWallet: (state, { payload }: PayloadAction<WalletOpen>) => {
 			if ((!payload.created || state.owner) && isFinanceData(payload.data)) {
 				return {
 					...initialFinanceState,
 					wallet: payload.data,
 					owner: state.owner,
 					walletRevision: state.walletRevision + 1,
-					dirty: payload.created
+					dirty: payload.created,
+					sync: payload.created || payload.etag ? 'ready' : 'local',
+					etag: payload.etag ?? null
 				};
 			}
 		},
@@ -142,11 +152,22 @@ const financesSlice = createSlice({
 		},
 		markWalletExported: (state, { payload }: PayloadAction<string>) => {
 			if (state.owner && state.wallet) {
-				state.dirty = false;
+				if (state.sync === 'local') {
+					state.dirty = false;
+				}
 				state.lastExport = payload;
 			}
 		},
-		closeWallet: (state) => ({ ...initialFinanceState, owner: state.owner })
+		setWalletSync: (state, { payload }: PayloadAction<WalletSync>) => {
+			if (state.owner && state.wallet) {
+				Object.assign(state, payload);
+			}
+		},
+		closeWallet: (state) => ({
+			...initialFinanceState,
+			owner: state.owner,
+			walletRevision: state.walletRevision + 1
+		})
 	}
 });
 
@@ -157,6 +178,7 @@ export const {
 	changeRecurring,
 	closeWallet,
 	markWalletChanged,
-	markWalletExported
+	markWalletExported,
+	setWalletSync
 } = financesSlice.actions;
 export default financesSlice.reducer;

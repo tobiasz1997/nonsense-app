@@ -20,8 +20,9 @@ import { useSelector } from 'react-redux';
 import { createFinanceCategories } from './financeCategories.const';
 import { getWalletMonth, useFinanceSession } from './FinanceSession';
 import { isPeriod } from './financeValidators';
+import { walletStorage } from './useWalletSync';
 
-export type WalletMode = 'create' | 'file' | 'token' | 'change';
+export type WalletMode = 'create' | 'file' | 'token' | 'change' | 'azure';
 type Props = { mode: WalletMode; onClose: () => void };
 type Fields = {
 	password: string;
@@ -54,7 +55,8 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 			file: 'files',
 			token: 'token',
 			create: 'period',
-			change: 'password'
+			change: 'password',
+			azure: 'password'
 		} as const;
 		setFocus(firstField[mode]);
 		return () => {
@@ -91,7 +93,15 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 					);
 				}
 			} else {
-				const source = mode === 'file' ? await readBackup(files[0]) : token;
+				const remote = mode === 'azure' ? await walletStorage.get() : null;
+				if (mode === 'azure' && !remote) {
+					setError('root', { message: t('sync.missing') });
+					return;
+				}
+				const source =
+					mode === 'file'
+						? await readBackup(files[0])
+						: (remote?.data ?? token);
 				const { data, secret } = await decryptWallet(source, password);
 				if (!active.current) {
 					return;
@@ -109,7 +119,7 @@ export const WalletForm = ({ mode, onClose }: Props) => {
 				if (!active.current) {
 					return;
 				}
-				session.open(data, secret, false);
+				session.open(data, secret, false, remote?.etag);
 			}
 			onClose();
 		} catch (error) {

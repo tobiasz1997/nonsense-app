@@ -15,16 +15,12 @@ export const FinanceSettings = () => {
 	const wallet = useSelector((state: FinanceState) => state.wallet);
 	const owner = useSelector((state: FinanceState) => state.owner);
 	const revision = useSelector((state: FinanceState) => state.walletRevision);
-	const dirty = useSelector((state: FinanceState) => state.dirty);
 	if (!owner || !wallet) {
 		return null;
 	}
 	return (
 		<div key={revision} className="space-y-4">
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				<Header as="h2" title={t('sections.settings')} />
-				{dirty && <output className="text-sm font-bold">{t('unsaved')}</output>}
-			</div>
+			<Header as="h2" title={t('sections.settings')} />
 			<CustomBox className="space-y-3 shadow-lg! max-sm:p-3 dark:bg-zinc-800!">
 				<ExpansionPanel label={t('config.categories')} defaultOpen>
 					<CategorySettings wallet={wallet} />
@@ -40,7 +36,7 @@ export const FinanceSettings = () => {
 				</ExpansionPanel>
 				<ExpansionPanel label={t('config.management')}>
 					<div className="mx-auto max-w-xl text-center">
-						<WalletPanel showUnsaved={false} />
+						<WalletPanel />
 					</div>
 				</ExpansionPanel>
 			</CustomBox>

@@ -137,7 +137,7 @@
 		"contact": "Kontakt w sprawach prywatności:",
 		"data": {
 			"title": "Przetwarzanie danych",
-			"content": "Logowanie przez Microsoft Entra ID służy do ograniczenia dostępu do prywatnych funkcji. Aplikacja korzysta z imienia i nazwiska, adresu e-mail oraz identyfikatorów konta i organizacji. Sesja ma skonfigurowany czas ważności 8 godzin. Dostęp jest ograniczony do skonfigurowanego konta właściciela.\nW module finansów zawartość portfela jest przetwarzana w pamięci przeglądarki. Aplikacja umożliwia zapis i odczyt zaszyfrowanej kopii w pliku lub tokenie, których szyfrowanie odbywa się na urządzeniu użytkownika. Funkcje finansów nie wysyłają zawartości portfela na serwer. Dane koła losującego są przesyłane do serwera tylko przy użyciu funkcji tworzenia lub odczytu jego tokena, w celu szyfrowania lub odszyfrowania.\nW zakresie, w jakim zastosowanie ma RODO, podstawą przetwarzania danych technicznych i konta w celu udostępniania funkcji, kontroli dostępu i bezpieczeństwa jest uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO)."
+			"content": "Logowanie przez Microsoft Entra ID służy do ograniczenia dostępu do prywatnych funkcji. Aplikacja korzysta z imienia i nazwiska, adresu e-mail oraz identyfikatorów konta i organizacji. Sesja ma skonfigurowany czas ważności 8 godzin. Dostęp jest ograniczony do skonfigurowanego konta właściciela.\nW module finansów zawartość portfela jest przetwarzana w pamięci przeglądarki. Aplikacja umożliwia zapis i odczyt zaszyfrowanej kopii w pliku lub tokenie, których szyfrowanie odbywa się na urządzeniu użytkownika. Po zalogowaniu właściciela aplikacja przesyła zaszyfrowany portfel przez serwer do Microsoft Azure Blob Storage. Hasło i odszyfrowane dane pozostają w przeglądarce. Dane koła losującego są przesyłane do serwera tylko przy użyciu funkcji tworzenia lub odczytu jego tokena, w celu szyfrowania lub odszyfrowania.\nW zakresie, w jakim zastosowanie ma RODO, podstawą przetwarzania danych technicznych i konta w celu udostępniania funkcji, kontroli dostępu i bezpieczeństwa jest uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO)."
 		},
 		"storage": {
 			"title": "Cookies i pamięć przeglądarki",
@@ -149,7 +149,7 @@
 		},
 		"retention": {
 			"title": "Przechowywanie i usuwanie danych",
-			"content": "Dane przechowywane lokalnie można usunąć z poziomu przeglądarki. Dane otwartego portfela pozostają w pamięci do zamknięcia portfela lub sesji strony. Kopie zapisane w pliku lub skopiowane jako token pozostają pod kontrolą użytkownika, który sam decyduje o ich usunięciu.\nDostawca hostingu może przechowywać logi techniczne związane z obsługą i bezpieczeństwem serwisu przez czas wynikający z konfiguracji usługi i konieczny do tych celów."
+			"content": "Dane przechowywane lokalnie można usunąć z poziomu przeglądarki. Dane otwartego portfela pozostają w pamięci do zamknięcia portfela lub sesji strony. Portfel w Azure jest przechowywany do usunięcia. Usunięte lub nadpisane dane mogą być odzyskiwane przez 7 dni. Kopie zapisane w pliku lub skopiowane jako token pozostają pod kontrolą użytkownika, który sam decyduje o ich usunięciu.\nDostawca hostingu może przechowywać logi techniczne związane z obsługą i bezpieczeństwem serwisu przez czas wynikający z konfiguracji usługi i konieczny do tych celów."
 		},
 		"rights": {
 			"title": "Prawa użytkownika",
@@ -185,7 +185,7 @@
 		"readOnly": "Tylko do odczytu",
 		"restricted": "Ta sekcja wymaga uprawnień do edycji",
 		"guestHint": "Bez logowania możesz przeglądać portfel w trybie odczytu. Do tworzenia i edycji portfela potrzebujesz konta Microsoft.",
-		"ownerHint": "Po otwarciu portfela zobaczysz swoje dane. Hasło portfela jest niezależne od logowania Microsoft.",
+		"ownerHint": "Nowy portfel i zmiany w portfelu otwartym z Azure zapisują się automatycznie. Kopie z pliku i tokena otwierają się lokalnie.",
 		"signIn": "Zaloguj się przez Microsoft",
 		"create": "Utwórz portfel",
 		"file": "Wczytaj plik",
@@ -201,10 +201,10 @@
 		"showPassword": "Pokaż hasło",
 		"passwordHint": "Użyj co najmniej 8 znaków. Wybierz długie, unikalne hasło. Bez niego nie odzyskasz danych.",
 		"changeHint": "Po zmianie hasła wyeksportuj nową kopię. Stare kopie nadal wymagają poprzedniego hasła.",
-		"replace": "Zastąpić otwarty portfel? Utracisz wszystkie niewyeksportowane zmiany.",
+		"replace": "Zastąpić otwarty portfel? Niezapisane zmiany zostaną utracone.",
 		"replaceTitle": "Zastąp portfel",
 		"signOutTitle": "Wyloguj",
-		"discard": "Portfel zawiera niewyeksportowane zmiany. Zamknąć go i utracić te zmiany?",
+		"discard": "Zamknąć portfel mimo niezapisanych zmian?",
 		"export": "Eksportuj",
 		"copy": "Kopiuj token",
 		"download": "Pobierz plik",
@@ -212,7 +212,23 @@
 		"exportHint": "Pobierz plik lub zapisz token w bezpiecznym miejscu. Obie kopie zawierają te same zaszyfrowane dane.",
 		"copied": "Token skopiowany. Zapisz go poza aplikacją.",
 		"downloadStarted": "Rozpoczęto pobieranie. Sprawdź, czy plik został zapisany.",
-		"unsaved": "Zmiany są tylko w pamięci. Wyeksportuj portfel przed zamknięciem strony.",
+		"azure": "Otwórz portfel z Azure",
+		"sync": {
+			"checking": "Sprawdzanie portfela w Azure…",
+			"failed": "Nie udało się pobrać portfela z Azure.",
+			"missing": "Portfel w Azure został usunięty.",
+			"saved": "Zapisano w Azure",
+			"saving": "Zapisywanie w Azure…",
+			"error": "Błąd zapisu w Azure. Możesz wyeksportować kopię.",
+			"retry": "Spróbuj ponownie",
+			"local": "Portfel lokalny",
+			"localChanges": "Niezapisane zmiany. Wyeksportuj kopię lub zapisz w Azure.",
+			"upload": "Zapisz w Azure",
+			"overwrite": "Zastąpić portfel w Azure?",
+			"overwriteHint": "Bieżący portfel zastąpi kopię w Azure. Kolejne zmiany będą zapisywane automatycznie.",
+			"conflict": "Portfel w Azure zmienił się lub został usunięty. Zapis wstrzymany. Możesz wyeksportować lokalną kopię przed wyborem wersji."
+		},
+		"unsaved": "Niezapisane zmiany",
 		"lastExport": "Ostatni eksport w tej sesji — {time}",
 		"overview": "Stan na {period} · Od {start} · Liczba transakcji w portfelu — {count}",
 		"balance": "Gotówka",
