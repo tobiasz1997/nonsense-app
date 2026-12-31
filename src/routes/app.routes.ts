@@ -44,6 +44,10 @@ export const appRoutes = {
 	finances: {
 		title: 'finances',
 		path: '/finances'
+	} as RouteType,
+	privacy: {
+		title: 'privacy',
+		path: '/privacy'
 	} as RouteType
 };
 

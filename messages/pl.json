@@ -123,6 +123,40 @@
 		"noRate": "Brak danych: {name}.",
 		"loadingRate": "Ładowanie danych: {name}."
 	},
+	"footer": {
+		"project": "Projekt hobbystyczny",
+		"privacy": "Polityka prywatności"
+	},
+	"privacy": {
+		"title": "Polityka prywatności",
+		"intro": "Nonsense App to hobbystyczna aplikacja z publicznymi narzędziami oraz funkcjami przeznaczonymi dla zalogowanego właściciela. Nie prowadzę w niej reklam ani analityki marketingowej.",
+		"controller": {
+			"title": "Administrator i kontakt",
+			"content": "Za aplikację i przetwarzanie danych, którego cele i sposób określam, odpowiada Grzegorz Tobiasz."
+		},
+		"contact": "Kontakt w sprawach prywatności:",
+		"data": {
+			"title": "Przetwarzanie danych",
+			"content": "Logowanie przez Microsoft Entra ID służy do ograniczenia dostępu do prywatnych funkcji. Aplikacja korzysta z imienia i nazwiska, adresu e-mail oraz identyfikatorów konta i organizacji. Sesja ma skonfigurowany czas ważności 8 godzin. Dostęp jest ograniczony do skonfigurowanego konta właściciela.\nW module finansów zawartość portfela jest przetwarzana w pamięci przeglądarki. Aplikacja umożliwia zapis i odczyt zaszyfrowanej kopii w pliku lub tokenie, których szyfrowanie odbywa się na urządzeniu użytkownika. Funkcje finansów nie wysyłają zawartości portfela na serwer. Dane koła losującego są przesyłane do serwera tylko przy użyciu funkcji tworzenia lub odczytu jego tokena, w celu szyfrowania lub odszyfrowania.\nW zakresie, w jakim zastosowanie ma RODO, podstawą przetwarzania danych technicznych i konta w celu udostępniania funkcji, kontroli dostępu i bezpieczeństwa jest uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO)."
+		},
+		"storage": {
+			"title": "Cookies i pamięć przeglądarki",
+			"content": "Aplikacja wykorzystuje cookie locale do zapamiętania wybranego języka (do roku) oraz techniczne cookies NextAuth: session-token, callback-url, csrf-token, pkce.code_verifier i state. Mogą mieć prefiksy __Secure- lub __Host-. Służą sesji i zabezpieczeniu logowania; cookies PKCE i state są ważne przez około 15 minut, a callback-url i csrf-token są cookies sesyjnymi.\nW localStorage zapisywane są motyw, lista zadań, opcje koła losującego i ustawienia harmonogramu (autor, tytuł, szablon opisu). Dane te pozostają na urządzeniu do ich usunięcia. Można je usunąć w ustawieniach przeglądarki. Nie są używane do śledzenia reklamowego."
+		},
+		"external": {
+			"title": "Usługi zewnętrzne",
+			"content": "Aplikacja korzysta z usług Microsoft (logowanie oraz hosting przy wdrożeniu w Azure), Google Fonts, TradingView, OpenStreetMap, NBP, Deck of Cards API i JSONPlaceholder. Podczas pobierania zasobów bezpośrednio przez przeglądarkę dostawcy mogą otrzymać adres IP i informacje związane z żądaniem, takie jak rodzaj przeglądarki. Dane pogodowe Open-Meteo oraz dane GUS są pobierane przez serwer aplikacji.\nDostawcy zewnętrzni przetwarzają dane według swoich warunków i polityk prywatności; niektóre usługi mogą prowadzić do przetwarzania danych poza Europejskim Obszarem Gospodarczym. Informacje o stosowanych zabezpieczeniach i możliwości uzyskania ich kopii można uzyskać pod wskazanym adresem kontaktowym."
+		},
+		"retention": {
+			"title": "Przechowywanie i usuwanie danych",
+			"content": "Dane przechowywane lokalnie można usunąć z poziomu przeglądarki. Dane otwartego portfela pozostają w pamięci do zamknięcia portfela lub sesji strony. Kopie zapisane w pliku lub skopiowane jako token pozostają pod kontrolą użytkownika, który sam decyduje o ich usunięciu.\nDostawca hostingu może przechowywać logi techniczne związane z obsługą i bezpieczeństwem serwisu przez czas wynikający z konfiguracji usługi i konieczny do tych celów."
+		},
+		"rights": {
+			"title": "Prawa użytkownika",
+			"content": "Jeżeli przetwarzanie podlega RODO, masz prawo dostępu do swoich danych, sprostowania, usunięcia, ograniczenia przetwarzania oraz sprzeciwu, a w przypadkach przewidzianych prawem również do przenoszenia danych. W celu skorzystania z tych praw skontaktuj się ze mną. Masz także prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych."
+		},
+		"authority": "Urząd Ochrony Danych Osobowych"
+	},
 	"nav": {
 		"home": "Strona główna",
 		"tasks": "Zadania",
