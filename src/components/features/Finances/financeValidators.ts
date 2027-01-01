@@ -30,6 +30,16 @@ export const isFinanceData = (value: unknown): value is FinanceData => {
 		!isRow(settings) ||
 		!oneOf(settings.defaultTransactionType, entryTypes) ||
 		!oneOf(settings.chartRange, chartRanges) ||
+		(settings.cashReserve !== undefined &&
+			(!integer(settings.cashReserve) || settings.cashReserve < 0)) ||
+		(settings.foreignCash !== undefined &&
+			(!integer(settings.foreignCash) || settings.foreignCash < 0)) ||
+		(settings.showFreeCash !== undefined &&
+			typeof settings.showFreeCash !== 'boolean') ||
+		(settings.showCashReserve !== undefined &&
+			typeof settings.showCashReserve !== 'boolean') ||
+		(settings.showForeignCash !== undefined &&
+			typeof settings.showForeignCash !== 'boolean') ||
 		!isRow(openingBalance) ||
 		!isPeriod(openingBalance.startPeriod) ||
 		!integer(openingBalance.cash) ||
