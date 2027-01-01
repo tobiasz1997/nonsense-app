@@ -10,7 +10,7 @@ import Header from '@components/ui/Header';
 import Loader from '@components/ui/Loader';
 import { useTranslations } from 'next-intl';
 
-const CURRENCIES: NbpRateCode[] = ['EUR', 'GBP', 'USD', 'GOLD'];
+const CURRENCIES: NbpRateCode[] = ['EUR', 'GBP', 'USD', 'CZK', 'GOLD'];
 
 const CurrencyRates = () => {
 	const t = useTranslations('currencyRates');
@@ -22,8 +22,9 @@ const CurrencyRates = () => {
 			<Header as="h2" title={t('title')} />
 			{error && data && <p role="alert">{t('currencyRefreshError')}</p>}
 			{gold.error && gold.data && <p role="alert">{t('goldRefreshError')}</p>}
-			<div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+			<div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
 				{CURRENCIES.map((code) => {
+					const cardClassName = code === 'GOLD' ? 'md:col-span-2' : undefined;
 					const sourceData = code === 'GOLD' ? gold.data : data;
 					const sourceError = code === 'GOLD' ? gold.error : error;
 					const summary = sourceData
@@ -33,7 +34,7 @@ const CurrencyRates = () => {
 						return (
 							<CustomBox
 								key={code}
-								className="flex min-h-48 flex-col gap-3 rounded-2xl! text-green-dark dark:text-pistachio"
+								className={`flex min-h-48 flex-col gap-3 rounded-2xl! text-green-dark dark:text-pistachio ${cardClassName ?? ''}`}
 								header={
 									<Header
 										as="h3"
@@ -66,7 +67,14 @@ const CurrencyRates = () => {
 							</CustomBox>
 						);
 					}
-					return <CurrencyRateCard key={code} code={code} summary={summary} />;
+					return (
+						<CurrencyRateCard
+							key={code}
+							code={code}
+							summary={summary}
+							className={cardClassName}
+						/>
+					);
 				})}
 			</div>
 			<p className="text-sm text-green-dark dark:text-pistachio">
