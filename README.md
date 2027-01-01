@@ -132,6 +132,10 @@ Use messages such as `fix(button): handle asynchronous clicks` or
       later card would otherwise push the hand over 21.
 - [ ] Add Storybook accessibility checks with `@storybook/addon-a11y` and
       interaction tests for keyboard navigation, focus, and accessible names.
+- [ ] Migrate Storybook from Webpack to Vite using `@storybook/nextjs-vite`.
+- [ ] Remove the unused `@tailwindcss/typography` plugin.
+- [ ] Resolve remaining dependency vulnerabilities reported by `npm audit`,
+      including transitive dependencies of `@lingual/i18n-check`.
 - [ ] Add `docs/architecture.md` covering routing, directory responsibilities,
       Redux vs SWR, translations, and the test/snapshot layout.
 - [ ] Add an application screenshot or a feature collage to this README.
