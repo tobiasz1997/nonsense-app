@@ -2,7 +2,7 @@ import { API_URLS } from '@api/api-urls.const';
 import { fetcher } from '@utils/fetcher';
 import useSWR from 'swr';
 
-export type CurrencyCode = 'GBP' | 'EUR' | 'USD';
+export type CurrencyCode = 'GBP' | 'EUR' | 'USD' | 'CZK';
 export type NbpRateCode = CurrencyCode | 'GOLD';
 
 export interface CurrencyRate {
@@ -11,7 +11,7 @@ export interface CurrencyRate {
 	value: number;
 }
 
-const CURRENCY_CODES: CurrencyCode[] = ['GBP', 'EUR', 'USD'];
+const CURRENCY_CODES: CurrencyCode[] = ['GBP', 'EUR', 'USD', 'CZK'];
 const REFRESH_INTERVAL = 6 * 60 * 60 * 1000;
 
 export const useGetCurrencyRates = () => {

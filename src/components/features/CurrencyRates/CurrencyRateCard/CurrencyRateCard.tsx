@@ -18,11 +18,16 @@ import { useId, useState } from 'react';
 type CurrencyRateCardProps = {
 	code: NbpRateCode;
 	summary: NonNullable<ReturnType<typeof getCurrencySummary>>;
+	className?: string;
 };
 
 const GRAMS_PER_TROY_OUNCE = 31.1034768;
 
-const CurrencyRateCard = ({ code, summary }: CurrencyRateCardProps) => {
+const CurrencyRateCard = ({
+	code,
+	summary,
+	className
+}: CurrencyRateCardProps) => {
 	const t = useTranslations('currencyRates');
 	const format = useFormatter();
 	const calculatorId = useId();
@@ -62,7 +67,10 @@ const CurrencyRateCard = ({ code, summary }: CurrencyRateCardProps) => {
 
 	return (
 		<CustomBox
-			className="space-y-3 rounded-2xl! text-green-dark dark:text-pistachio"
+			className={classNames(
+				'space-y-3 rounded-2xl! text-green-dark dark:text-pistachio',
+				className
+			)}
 			header={
 				<Header
 					as="h3"
