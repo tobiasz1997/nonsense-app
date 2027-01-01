@@ -138,11 +138,11 @@
 		"contact": "Kontakt w sprawach prywatności:",
 		"data": {
 			"title": "Przetwarzanie danych",
-			"content": "Logowanie przez Microsoft Entra ID służy do ograniczenia dostępu do prywatnych funkcji. Aplikacja korzysta z imienia i nazwiska, adresu e-mail oraz identyfikatorów konta i organizacji. Sesja ma skonfigurowany czas ważności 8 godzin. Dostęp jest ograniczony do skonfigurowanego konta właściciela.\nW module finansów zawartość portfela jest przetwarzana w pamięci przeglądarki. Aplikacja umożliwia zapis i odczyt zaszyfrowanej kopii w pliku lub tokenie, których szyfrowanie odbywa się na urządzeniu użytkownika. Po zalogowaniu właściciela aplikacja przesyła zaszyfrowany portfel przez serwer do Microsoft Azure Blob Storage. Hasło i odszyfrowane dane pozostają w przeglądarce. Dane koła losującego są przesyłane do serwera tylko przy użyciu funkcji tworzenia lub odczytu jego tokena, w celu szyfrowania lub odszyfrowania.\nW zakresie, w jakim zastosowanie ma RODO, podstawą przetwarzania danych technicznych i konta w celu udostępniania funkcji, kontroli dostępu i bezpieczeństwa jest uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO)."
+			"content": "Logowanie przez Microsoft Entra ID służy do ograniczenia dostępu do prywatnych funkcji. Aplikacja korzysta z imienia i nazwiska, adresu e-mail oraz identyfikatorów konta i organizacji. Sesja ma skonfigurowany czas ważności 8 godzin. Dostęp jest ograniczony do skonfigurowanego konta właściciela.\nW module finansów zawartość portfela jest przetwarzana w pamięci przeglądarki. Aplikacja umożliwia zapis i odczyt zaszyfrowanej kopii w pliku lub tokenie, których szyfrowanie odbywa się na urządzeniu użytkownika. Po zalogowaniu właściciela aplikacja przesyła zaszyfrowany portfel przez serwer do Microsoft Azure Blob Storage. Hasło i odszyfrowane dane pozostają w przeglądarce. Zadania i ich tagi zalogowanego właściciela są przechowywane w prywatnym kontenerze Azure Blob Storage. Dane gościa są zapisywane lokalnie w przeglądarce. Dane koła losującego są przesyłane do serwera tylko przy użyciu funkcji tworzenia lub odczytu jego tokena, w celu szyfrowania lub odszyfrowania.\nW zakresie, w jakim zastosowanie ma RODO, podstawą przetwarzania danych technicznych i konta w celu udostępniania funkcji, kontroli dostępu i bezpieczeństwa jest uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO)."
 		},
 		"storage": {
 			"title": "Cookies i pamięć przeglądarki",
-			"content": "Aplikacja wykorzystuje cookie locale do zapamiętania wybranego języka (do roku) oraz techniczne cookies NextAuth: session-token, callback-url, csrf-token, pkce.code_verifier i state. Mogą mieć prefiksy __Secure- lub __Host-. Służą sesji i zabezpieczeniu logowania; cookies PKCE i state są ważne przez około 15 minut, a callback-url i csrf-token są cookies sesyjnymi.\nW localStorage zapisywane są motyw, lista zadań, opcje koła losującego i ustawienia harmonogramu (autor, tytuł, szablon opisu). Dane te pozostają na urządzeniu do ich usunięcia. Można je usunąć w ustawieniach przeglądarki. Nie są używane do śledzenia reklamowego."
+			"content": "Aplikacja wykorzystuje cookie locale do zapamiętania wybranego języka (do roku) oraz techniczne cookies NextAuth: session-token, callback-url, csrf-token, pkce.code_verifier i state. Mogą mieć prefiksy __Secure- lub __Host-. Służą sesji i zabezpieczeniu logowania; cookies PKCE i state są ważne przez około 15 minut, a callback-url i csrf-token są cookies sesyjnymi.\nW localStorage zapisywane są motyw, lista zadań i tagi gościa, opcje koła losującego i ustawienia harmonogramu (autor, tytuł, szablon opisu). Dane te pozostają na urządzeniu do ich usunięcia. Można je usunąć w ustawieniach przeglądarki. Nie są używane do śledzenia reklamowego."
 		},
 		"external": {
 			"title": "Usługi zewnętrzne",
@@ -150,7 +150,7 @@
 		},
 		"retention": {
 			"title": "Przechowywanie i usuwanie danych",
-			"content": "Dane przechowywane lokalnie można usunąć z poziomu przeglądarki. Dane otwartego portfela pozostają w pamięci do zamknięcia portfela lub sesji strony. Portfel w Azure jest przechowywany do usunięcia. Usunięte lub nadpisane dane mogą być odzyskiwane przez 7 dni. Kopie zapisane w pliku lub skopiowane jako token pozostają pod kontrolą użytkownika, który sam decyduje o ich usunięciu.\nDostawca hostingu może przechowywać logi techniczne związane z obsługą i bezpieczeństwem serwisu przez czas wynikający z konfiguracji usługi i konieczny do tych celów."
+			"content": "Dane przechowywane lokalnie można usunąć z poziomu przeglądarki. Dane otwartego portfela pozostają w pamięci do zamknięcia portfela lub sesji strony. Portfel oraz lista zadań w Azure są przechowywane do usunięcia. Usunięte lub nadpisane dane mogą być odzyskiwane przez 7 dni. Kopie zapisane w pliku lub skopiowane jako token pozostają pod kontrolą użytkownika, który sam decyduje o ich usunięciu.\nDostawca hostingu może przechowywać logi techniczne związane z obsługą i bezpieczeństwem serwisu przez czas wynikający z konfiguracji usługi i konieczny do tych celów."
 		},
 		"rights": {
 			"title": "Prawa użytkownika",
@@ -530,6 +530,7 @@
 		"copy": "Kopiuj",
 		"copied": "Skopiowano",
 		"generate": "Generuj",
+		"generateColor": "Generuj kolor",
 		"filters": "Filtry",
 		"loading": "Ładowanie...",
 		"noData": "Brak danych",
@@ -559,8 +560,40 @@
 	"tasks": {
 		"listTitle": "Lista zadań",
 		"addTask": "Dodaj zadanie",
+		"editTask": "Edytuj zadanie",
 		"taskPlaceholder": "Pójść do sklepu",
 		"sendMessage": "Wyślij wiadomość",
+		"sortLabel": "Sortowanie",
+		"filterTag": "Filtr tagów",
+		"allTags": "Wszystkie",
+		"tags": "Tagi",
+		"addTag": "Dodaj tag",
+		"tagName": "Nazwa taga",
+		"tagColor": "Kolor taga",
+		"saveTag": "Zapisz tag",
+		"tagLimit": "Możesz wybrać maksymalnie {count} tagów.",
+		"deleteTag": "Usuń tag {name}",
+		"deleteTagHint": "Tag zostanie usunięty ze wszystkich przypisanych zadań.",
+		"invalidTagName": "Wpisz nazwę taga (do 60 znaków).",
+		"duplicateTag": "Tag o tej nazwie już istnieje.",
+		"sync": {
+			"loading": "Wczytywanie zadań…",
+			"saving": "Zapisywanie w Azure…",
+			"unsaved": "Niezapisane zmiany",
+			"saved": "Zapisano w Azure",
+			"error": "Błąd zapisu zadań.",
+			"loadError": "Nie udało się wczytać zadań.",
+			"conflict": "Lista w Azure zmieniła się. Zapis wstrzymany.",
+			"retry": "Spróbuj ponownie",
+			"reload": "Wczytaj z Azure",
+			"overwrite": "Nadpisz w Azure",
+			"reloadTitle": "Wczytać listę z Azure?",
+			"reloadHint": "Niezapisane zmiany na tej liście zostaną utracone.",
+			"overwriteTitle": "Nadpisać listę w Azure?",
+			"overwriteHint": "Bieżąca lista zastąpi wersję zapisaną w Azure.",
+			"discardTitle": "Wylogować się mimo niezapisanych zadań?",
+			"discard": "Niezapisane zmiany na liście zadań mogą zostać utracone."
+		},
 		"sort": {
 			"completed": "Ukończone",
 			"notCompleted": "Nieukończone",

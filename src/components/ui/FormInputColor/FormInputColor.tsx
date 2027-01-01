@@ -5,17 +5,18 @@ import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 export type FormInputColorProps = Omit<
 	ComponentPropsWithoutRef<typeof FormInput>,
 	'type' | 'label' | 'endAdornment'
->;
+> & { fullWidth?: boolean };
 
 const FormInputColor = forwardRef<HTMLInputElement, FormInputColorProps>(
-	({ className, dimension, ...props }, ref) => (
+	({ className, dimension, fullWidth = false, ...props }, ref) => (
 		<FormInput
 			{...props}
 			ref={ref}
 			type="color"
 			dimension={dimension}
 			className={cx(
-				'block w-16! p-1! [&::-moz-color-swatch]:rounded [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0',
+				'block p-1! [&::-moz-color-swatch]:rounded [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0',
+				fullWidth ? 'w-full' : 'w-16!',
 				dimension === 'small' ? 'h-7' : 'h-10',
 				className
 			)}

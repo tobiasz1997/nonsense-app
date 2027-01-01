@@ -4,6 +4,7 @@ import { useConfirmation } from '@components/ui/ConfirmationModal';
 import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
+import { StorageSyncStatus } from '@components/ui/StorageSyncStatus/StorageSyncStatus';
 import { WalletError } from '@crypto/financeCrypto';
 import {
 	ArrowDownTrayIcon,
@@ -334,17 +335,17 @@ export const WalletSyncStatus = () => {
 		}
 	};
 
-	const getColor = () => {
+	const getState = () => {
 		if (checking || sync === 'saving') {
-			return 'bg-blue-500';
+			return 'saving';
 		}
 		if (failed || sync === 'error' || sync === 'conflict') {
-			return 'bg-red-500';
+			return 'error';
 		}
 		if (dirty) {
-			return 'bg-orange';
+			return 'unsaved';
 		}
-		return sync === 'ready' ? 'bg-emerald-500' : 'bg-zinc-400';
+		return sync === 'ready' ? 'saved' : 'local';
 	};
 
 	const getMessage = () => {
@@ -362,14 +363,7 @@ export const WalletSyncStatus = () => {
 	};
 
 	return (
-		<div className="flex flex-wrap items-center justify-end gap-2 text-sm font-bold">
-			<output className="flex items-center gap-2 text-right">
-				<span
-					aria-hidden="true"
-					className={`size-2 shrink-0 rounded-full ${getColor()}`}
-				/>
-				{getMessage()}
-			</output>
+		<StorageSyncStatus state={getState()} message={getMessage()}>
 			{failed && (
 				<span role="alert" className="text-right">
 					{t('sync.failed')}
@@ -404,7 +398,7 @@ export const WalletSyncStatus = () => {
 					</ModalBox>
 				</Modal>
 			)}
-		</div>
+		</StorageSyncStatus>
 	);
 };
 
