@@ -1,4 +1,5 @@
 import type { FinanceCategory } from '@interfaces/finance';
+import type { ComponentType, SVGProps } from 'react';
 import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import FormInputColor from '@components/ui/FormInputColor';
@@ -17,10 +18,20 @@ import {
 	ChartBarIcon,
 	GlobeAltIcon,
 	GiftIcon,
-	BuildingLibraryIcon
+	BuildingLibraryIcon,
+	ArrowPathIcon,
+	MusicalNoteIcon,
+	BookOpenIcon,
+	TrophyIcon
 } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
 import { useForm, useWatch } from 'react-hook-form';
+import {
+	BicycleIcon,
+	MountainIcon,
+	SkiingIcon,
+	RunningIcon
+} from './CategoryIcons';
 import { categoryColor } from './settingsHelpers';
 
 type Props = {
@@ -29,7 +40,10 @@ type Props = {
 	onSave: (item: FinanceCategory) => void;
 	onClose: () => void;
 };
-export const categoryIcons = new Map<string, typeof TagIcon>([
+export const categoryIcons = new Map<
+	string,
+	ComponentType<SVGProps<SVGSVGElement>>
+>([
 	['tag', TagIcon],
 	['home', HomeIcon],
 	['car', TruckIcon],
@@ -41,7 +55,15 @@ export const categoryIcons = new Map<string, typeof TagIcon>([
 	['chart', ChartBarIcon],
 	['travel', GlobeAltIcon],
 	['gift', GiftIcon],
-	['bank', BuildingLibraryIcon]
+	['bank', BuildingLibraryIcon],
+	['subscription', ArrowPathIcon],
+	['bicycle', BicycleIcon],
+	['mountain', MountainIcon],
+	['skiing', SkiingIcon],
+	['running', RunningIcon],
+	['music', MusicalNoteIcon],
+	['books', BookOpenIcon],
+	['sport', TrophyIcon]
 ]);
 
 export const CategoryEditor = ({ item, siblings, onSave, onClose }: Props) => {

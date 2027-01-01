@@ -387,7 +387,15 @@
 				"chart": "Wykres",
 				"travel": "Podróże",
 				"gift": "Prezent",
-				"bank": "Bank"
+				"bank": "Bank",
+				"subscription": "Subskrypcje",
+				"bicycle": "Rower",
+				"mountain": "Góry",
+				"skiing": "Narty",
+				"running": "Bieganie",
+				"music": "Muzyka",
+				"books": "Książki",
+				"sport": "Sport"
 			},
 			"defaultType": "Domyślny typ transakcji",
 			"range": "Zakres wykresów",

@@ -67,7 +67,8 @@ export const CategorySettings = ({ wallet }: { wallet: FinanceData }) => {
 			type,
 			name: '',
 			icon: null,
-			color: null,
+			color:
+				categories.find((category) => category.id === parentId)?.color ?? null,
 			archived: false,
 			order: (siblings.at(-1)?.order ?? -1) + 1
 		});

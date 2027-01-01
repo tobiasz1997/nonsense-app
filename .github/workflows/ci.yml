@@ -120,10 +120,6 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      - name: Configure application startup
-        run: |
-          az webapp config appsettings set --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_APP_NAME" --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false HOSTNAME=0.0.0.0 --output none --only-show-errors
-          az webapp config set --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_APP_NAME" --startup-file "node server.js" --output none --only-show-errors
       - name: Deploy to Azure
         run: |
           az webapp deploy --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_APP_NAME" --src-path "${RUNNER_TEMP}/deployment/nonsense-app.zip" --type zip --clean true --restart true --output none --only-show-errors

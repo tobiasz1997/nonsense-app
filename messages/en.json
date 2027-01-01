@@ -387,7 +387,15 @@
 				"chart": "Chart",
 				"travel": "Travel",
 				"gift": "Gift",
-				"bank": "Bank"
+				"bank": "Bank",
+				"subscription": "Subscriptions",
+				"bicycle": "Bicycle",
+				"mountain": "Mountains",
+				"skiing": "Skiing",
+				"running": "Running",
+				"music": "Music",
+				"books": "Books",
+				"sport": "Sport"
 			},
 			"defaultType": "Default transaction type",
 			"range": "Chart range",
