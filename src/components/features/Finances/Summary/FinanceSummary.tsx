@@ -56,6 +56,25 @@ export const FinanceSummary = ({ wallet }: Props) => {
 	}
 	const { current, months, opening } = summary;
 	const previous = summary[comparison];
+	const cashReserve = wallet.settings.cashReserve ?? 0;
+	const foreignCash = wallet.settings.foreignCash ?? 0;
+	const cashInformation = [
+		{
+			key: 'cashReserve',
+			value: cashReserve,
+			visible: wallet.settings.showCashReserve
+		},
+		{
+			key: 'foreignCash',
+			value: foreignCash,
+			visible: wallet.settings.showForeignCash
+		},
+		{
+			key: 'freeCash',
+			value: current.balance - cashReserve - foreignCash,
+			visible: wallet.settings.showFreeCash
+		}
+	].filter((item) => item.visible);
 	const label = (
 		key: (typeof metrics)[number] | (typeof summary.investments)[number]['key']
 	) => {
@@ -160,6 +179,31 @@ export const FinanceSummary = ({ wallet }: Props) => {
 					</CustomBox>
 				))}
 			</dl>
+			{period === today && cashInformation.length > 0 && (
+				<dl
+					className={cx('grid gap-3', {
+						'sm:grid-cols-2': cashInformation.length === 2,
+						'sm:grid-cols-3': cashInformation.length === 3
+					})}
+				>
+					{cashInformation.map(({ key, value }) => (
+						<CustomBox
+							key={key}
+							className={cx(
+								'min-w-0 p-4! shadow-sm!',
+								key === 'freeCash'
+									? 'bg-yellow! text-green-dark dark:bg-yellow! dark:text-green-dark'
+									: 'dark:bg-zinc-800!'
+							)}
+						>
+							<dt className="text-sm">{t(`summary.${key}`)}</dt>
+							<dd className="my-1 text-xl font-bold wrap-anywhere tabular-nums sm:text-2xl">
+								{money(value)}
+							</dd>
+						</CustomBox>
+					))}
+				</dl>
+			)}
 			<CustomBox className={panel}>
 				<div className="flex flex-wrap justify-between gap-2">
 					<span>

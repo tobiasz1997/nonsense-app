@@ -48,6 +48,9 @@ at all. That's the point of Nonsense App :)
 | 🔐 **Sign-in**        | Microsoft account sign-in for private pages.                                                                              |
 | 💱 **Exchange rates** | Currency exchange rates and gold prices from NBP.                                                                         |
 | 📈 **TradingView**    | Market overview with global stocks, ETFs, and Warsaw-listed companies.                                                    |
+| 📊 **Economic data**  | Polish inflation and GDP indicators.                                                                                      |
+| 🌤️ **Weather**        | Interactive weather forecasts for Polish cities and mountain destinations.                                                |
+| 💰 **Finances**       | Personal finance tracking, investment summaries, and an encrypted wallet with cloud sync.                                 |
 
 **Across the app:** Polish and English UI · Light and dark themes · Responsive layouts
 
@@ -59,6 +62,7 @@ at all. That's the point of Nonsense App :)
 | State & data                    | **Redux Toolkit**, **React Redux**, **SWR**, **Axios**       |
 | Forms & languages               | **React Hook Form**, **next-intl**                           |
 | UI & motion                     | **Tailwind CSS**, **Framer Motion**, **Heroicons**           |
+| Maps & storage                  | **Leaflet**, **Azure Blob Storage**                          |
 | Testing & component development | **Vitest**, **React Testing Library**, **Storybook**         |
 | Code quality                    | **Oxlint**, **Oxfmt**                                        |
 
@@ -113,6 +117,11 @@ npm run storybook
 ```
 
 Storybook runs at [localhost:6006](http://localhost:6006).
+
+### Deployment
+
+The app is hosted on Azure App Service, with production deployments through
+GitHub Actions requiring manual approval.
 
 ### Commit checks
 

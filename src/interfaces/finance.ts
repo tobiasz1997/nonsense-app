@@ -22,6 +22,11 @@ export type FinanceData = {
 export type FinanceSettings = {
 	defaultTransactionType: Exclude<TransactionType, 'adjustment'>;
 	chartRange: '3M' | '6M' | '12M' | 'YTD' | 'ALL';
+	cashReserve?: Money;
+	foreignCash?: Money;
+	showFreeCash?: boolean;
+	showCashReserve?: boolean;
+	showForeignCash?: boolean;
 };
 
 export type CategoryRef = {

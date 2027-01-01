@@ -3,20 +3,24 @@ import { Button } from '@components/ui/Buttons';
 import FormInput from '@components/ui/FormInput';
 import FormSelect from '@components/ui/FormSelect';
 import { useFormatter, useTranslations } from 'next-intl';
+import { getWalletMonth } from '../FinanceSession';
 import { entryTypes } from '../financeValidators';
 import { ordered } from '../Settings/settingsHelpers';
 
-export const initialFilters = {
-	year: '',
-	month: '',
-	type: '',
-	categoryId: '',
-	subcategoryId: '',
-	status: '',
-	search: '',
-	sort: 'latest'
+export const initialFilters = () => {
+	const [year, month] = getWalletMonth().split('-');
+	return {
+		year,
+		month,
+		type: '',
+		categoryId: '',
+		subcategoryId: '',
+		status: '',
+		search: '',
+		sort: 'oldest'
+	};
 };
-type Filters = typeof initialFilters;
+type Filters = ReturnType<typeof initialFilters>;
 type Props = {
 	filters: Filters;
 	onChange: (value: Filters) => void;
@@ -158,7 +162,7 @@ export const HistoryFilters = ({
 				className="max-w-max"
 				variant="secondary"
 				size="small"
-				onClick={() => onChange(initialFilters)}
+				onClick={() => onChange(initialFilters())}
 			>
 				{t('transactions.reset')}
 			</Button>
