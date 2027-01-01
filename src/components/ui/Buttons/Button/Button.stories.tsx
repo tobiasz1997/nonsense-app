@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import { CheckIcon } from '@heroicons/react/24/solid';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
-import { StoryWrapper } from '../../../../.storybook/components/StoryWrapper';
+import { StoryWrapper } from '../../../../../.storybook/components/StoryWrapper';
 
 const meta = {
-	title: 'Components/UI/Button',
+	title: 'Components/UI/Buttons/Button',
 	component: Button,
 	parameters: {
 		layout: 'centered'

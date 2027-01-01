@@ -1,6 +1,6 @@
 import LocalePanel from '@components/features/Header/LocalePanel';
 import ThemePanel from '@components/features/Header/ThemePanel';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import Popup from '@components/ui/Popup';
 import { Cog6ToothIcon } from '@heroicons/react/24/outline';
 import cx from 'classnames';

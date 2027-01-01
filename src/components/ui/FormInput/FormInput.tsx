@@ -4,19 +4,21 @@ import cx from 'classnames';
 import {
 	forwardRef,
 	ForwardRefRenderFunction,
-	InputHTMLAttributes
+	InputHTMLAttributes,
+	ReactNode
 } from 'react';
 
 export type InputProps = {
 	label?: string;
 	error?: string;
 	dimension?: sizeType;
+	endAdornment?: ReactNode;
 };
 
 const FormInput: ForwardRefRenderFunction<
 	HTMLInputElement,
 	InputProps & InputHTMLAttributes<HTMLInputElement>
-> = (props, ref) => {
+> = ({ endAdornment, ...props }, ref) => {
 	const sizes: Record<sizeType, string> = {
 		small: 'h-9',
 		default: 'h-12'
@@ -26,6 +28,8 @@ const FormInput: ForwardRefRenderFunction<
 		small: 'top-0 left-3',
 		default: 'top-1 left-3'
 	};
+	const dimension = props.dimension ?? 'default';
+	const isFileInput = props.type === 'file';
 
 	return (
 		<div>
@@ -36,15 +40,20 @@ const FormInput: ForwardRefRenderFunction<
 						? 'border-red text-red focus-within:ring-red/10'
 						: 'border-green-dark text-green-dark focus-within:ring-yellow',
 					props.disabled ? 'opacity-50' : '',
-					sizes[props.dimension ?? 'default']
+					isFileInput
+						? {
+								'min-h-9': dimension === 'small',
+								'min-h-12': dimension === 'default'
+							}
+						: sizes[dimension]
 				)}
 			>
 				<span className="relative w-full">
 					{props.label && (
 						<span
 							className={cx(
-								'absolute',
-								labelPosition[props.dimension ?? 'default']
+								isFileInput ? 'block px-3 pt-1' : 'absolute',
+								!isFileInput && labelPosition[dimension]
 							)}
 						>
 							<FormLabel required={props.required}>{props.label}</FormLabel>
@@ -56,9 +65,11 @@ const FormInput: ForwardRefRenderFunction<
 						className={cx(
 							'w-full border-none focus:outline-none focus:ring-0 disabled:opacity-50',
 							props.label ? 'px-3 pb-2 pt-4' : 'p-3',
-							props.disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+							props.disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+							props.className
 						)}
 					/>
+					{endAdornment}
 				</span>
 			</label>
 			{props.error && <FormErrorMessage>{props.error}</FormErrorMessage>}

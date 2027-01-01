@@ -1,7 +1,8 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import FormCheckbox from '@components/ui/FormCheckbox';
 import FormInput from '@components/ui/FormInput';
+import Header from '@components/ui/Header';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { IScheduleDatesForm, IScheduleDay } from '@interfaces/scheduleType';
 import { validateInputWithNumbers, validateRequired } from '@utils/validators';
@@ -77,7 +78,7 @@ const ScheduleDatesForm: FC<Props> = (props) => {
 	};
 
 	return (
-		<CustomBox title={t('schedule.formTitle')}>
+		<CustomBox header={<Header as="h2" title={t('schedule.formTitle')} />}>
 			<div className="flex">
 				<FormCheckbox
 					label={t('schedule.replicate')}

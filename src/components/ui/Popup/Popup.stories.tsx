@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import Popup from './Popup';

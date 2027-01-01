@@ -6,6 +6,7 @@
 	--color-orange: #f0a04b;
 	--color-beige: #fefbe9;
 	--color-pistachio: #e1eedd;
+	--color-sage: #b8cbb5;
 	--color-red: #e54747;
 	--color-green: #90c661;
 	--color-green-dark: #183a1d;
@@ -16,14 +17,6 @@
 @layer components {
 	.na-p-page {
 		@apply p-4 md:p-6;
-	}
-
-	.na-title {
-		@apply text-2xl font-bold text-orange sm:text-4xl;
-	}
-
-	.na-modal-title {
-		@apply text-xl font-bold text-orange md:text-3xl;
 	}
 
 	.na-code {

@@ -1,2 +1,2 @@
 export { default } from './FormInputColor';
-export type { InputProps } from './FormInputColor';
+export type { FormInputColorProps } from './FormInputColor';

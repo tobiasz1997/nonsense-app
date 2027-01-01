@@ -1,5 +1,6 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormTextarea from '@components/ui/FormTextarea';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { WheelOption } from '@interfaces/wheelOption';
@@ -42,9 +43,7 @@ const ManageOptionsFormModal: FC<Props> = (props) => {
 	return (
 		<Modal>
 			<ModalBox onClose={() => dispatch(closeManageOptionsFormModal())}>
-				<h2 className="text-xl font-bold text-orange md:text-3xl">
-					{t('pickerWheel.options')}
-				</h2>
+				<Header as="h2" title={t('pickerWheel.options')} />
 				<p className="text-green-dark dark:text-yellow mt-3 mb-5">
 					{t('pickerWheel.optionsInstructions')}
 				</p>

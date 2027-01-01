@@ -8,8 +8,9 @@ import GameStatsMobileView from '@components/features/Blackjack/GameStatsMobileV
 import GameStatsPanel from '@components/features/Blackjack/GameStatsPanel';
 import PlayerBoard from '@components/features/Blackjack/PlayerBoard';
 import PlayerStatsPanel from '@components/features/Blackjack/PlayerStatsPanel';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import ErrorModal from '@components/ui/ErrorModal';
+import Header from '@components/ui/Header';
 import Loader from '@components/ui/Loader';
 import Tooltip from '@components/ui/Tooltip';
 import { InformationCircleIcon } from '@heroicons/react/24/outline';
@@ -241,7 +242,7 @@ const BlackJackPage: AppPage = () => {
 	return (
 		<>
 			<div className="na-p-page space-y-5 relative">
-				<h1 className="na-title">{t('nav.blackjack')}</h1>
+				<Header title={t('nav.blackjack')} />
 				{isMobile && <GameStatsMobileView />}
 				<section className="flex gap-3">
 					{!isMobile && (

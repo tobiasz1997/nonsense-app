@@ -1,8 +1,8 @@
 import ArrayOptions from '@components/features/Generators/Filters/ArrayOptions';
-import Button from '@components/ui/Button';
-import CopyButton from '@components/ui/CopyButton';
+import { Button, CopyButton } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
+import Header from '@components/ui/Header';
 import TypewriterText from '@components/ui/TypewriterText';
 import { useAppSelector } from '@store/store';
 import generateArray from '@utils/generators/arrayGenerator';
@@ -32,7 +32,7 @@ const ArrayGenerator: FC = () => {
 	};
 
 	return (
-		<CustomBox title={t('generators.arrayTitle')}>
+		<CustomBox header={<Header as="h2" title={t('generators.arrayTitle')} />}>
 			<div className="grid gap-5 sm:grid-cols-2">
 				<p className="na-generate-result">
 					<TypewriterText text={value} />

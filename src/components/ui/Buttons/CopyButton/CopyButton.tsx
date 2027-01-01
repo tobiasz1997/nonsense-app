@@ -1,4 +1,4 @@
-import Button from '@components/ui/Button';
+import Button from '@components/ui/Buttons/Button';
 import { CheckIcon } from '@heroicons/react/24/solid';
 import copy from 'copy-to-clipboard';
 import { AnimatePresence, motion } from 'framer-motion';

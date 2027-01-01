@@ -1,8 +1,8 @@
 import PeselOptions from '@components/features/Generators/Filters/PeselOptions';
-import Button from '@components/ui/Button';
-import CopyButton from '@components/ui/CopyButton';
+import { Button, CopyButton } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
+import Header from '@components/ui/Header';
 import TypewriterText from '@components/ui/TypewriterText';
 import { useAppSelector } from '@store/store';
 import generatePesel from '@utils/generators/peselGenerator';
@@ -30,7 +30,7 @@ const PeselGenerator: FC = () => {
 	};
 
 	return (
-		<CustomBox title={t('generators.peselTitle')}>
+		<CustomBox header={<Header as="h2" title={t('generators.peselTitle')} />}>
 			<div className="grid gap-5 sm:grid-cols-2">
 				<p className="na-generate-result">
 					<TypewriterText text={value} />

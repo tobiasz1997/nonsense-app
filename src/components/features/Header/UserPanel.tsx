@@ -1,10 +1,11 @@
+import { FinanceSignOutContext } from '@components/features/Finances/FinanceSession';
 import Avatar from '@components/ui/Avatar';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import Popup from '@components/ui/Popup';
 import { signOut, useSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 
 export default function UserPanel() {
 	const t = useTranslations('account');
@@ -12,6 +13,7 @@ export default function UserPanel() {
 	const [isOpen, setIsOpen] = useState(false);
 	const [hasError, setHasError] = useState(false);
 	const { data: session, status } = useSession();
+	const confirmSignOut = useContext(FinanceSignOutContext);
 	const isAuthenticated = status === 'authenticated';
 
 	useEffect(() => {
@@ -37,6 +39,9 @@ export default function UserPanel() {
 	};
 
 	const handleSignOut = async () => {
+		if (!(await confirmSignOut())) {
+			return;
+		}
 		setHasError(false);
 		try {
 			await signOut({ callbackUrl: '/' });

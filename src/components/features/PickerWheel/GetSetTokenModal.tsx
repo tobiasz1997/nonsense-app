@@ -1,6 +1,7 @@
 import TokenGetManager from '@components/features/PickerWheel/TokenGetManager';
 import TokenSetOptionsManager from '@components/features/PickerWheel/TokenSetOptionsManager';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { closeGetSetOptionsModal } from '@store/slices/pickerWheel.slice';
@@ -16,9 +17,7 @@ const GetSetTokenModal: FC = () => {
 	return (
 		<Modal>
 			<ModalBox onClose={() => dispatch(closeGetSetOptionsModal())}>
-				<h2 className="text-xl font-bold text-orange md:text-3xl">
-					{t('getSetOptions')}
-				</h2>
+				<Header as="h2" title={t('getSetOptions')} />
 				{options.length > 0 && (
 					<ExpansionPanel label={t('getOptions')} defaultOpen={true}>
 						<TokenGetManager />

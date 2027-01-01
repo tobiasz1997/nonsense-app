@@ -1,6 +1,7 @@
 import InputNumberForm from '@components/features/Algorithms/Utils/InputNumberForm';
 import OutputValue from '@components/features/Algorithms/Utils/OutputValue';
 import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import { CalculationResultType } from '@interfaces/calculationResultType';
 import { calculateFibonacci } from '@utils/algorithmsFunctions';
 import { useTranslations } from 'next-intl';
@@ -11,7 +12,7 @@ const Fibonacci: FC = () => {
 	const [value, setValue] = useState<CalculationResultType<number>>();
 
 	return (
-		<CustomBox title={t('fibonacci')}>
+		<CustomBox header={<Header as="h2" title={t('fibonacci')} />}>
 			<div className="grid gap-5 sm:grid-cols-2">
 				<code className="na-code">
 					<div className="na-comment">// {t('input')}</div>

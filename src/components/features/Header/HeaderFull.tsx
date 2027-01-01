@@ -2,7 +2,7 @@ import HeaderMobileNav from '@components/features/Header/HeaderMobileNav';
 import HeaderNavLink from '@components/features/Header/HeaderNavLink';
 import SettingsPanel from '@components/features/Header/SettingsPanel';
 import UserPanel from '@components/features/Header/UserPanel';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import { Bars3BottomRightIcon } from '@heroicons/react/20/solid';
 import {
 	CalculatorIcon,
@@ -13,7 +13,9 @@ import {
 	HomeIcon,
 	PuzzlePieceIcon,
 	UserIcon,
-	TrophyIcon
+	TrophyIcon,
+	CloudIcon,
+	WalletIcon
 } from '@heroicons/react/24/outline';
 import useActivePage from '@hooks/useActivePage';
 import { NavLinksType } from '@interfaces/navLinksType';
@@ -119,6 +121,14 @@ const navLinks: NavLinksType = [
 	{
 		...appRoutes.notes,
 		icon: <DocumentTextIcon />
+	},
+	{
+		...appRoutes.weather,
+		icon: <CloudIcon />
+	},
+	{
+		...appRoutes.finances,
+		icon: <WalletIcon />
 	}
 ];
 

@@ -1,5 +1,5 @@
 import StarRating from '@components/features/PickerWheel/StarRating';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormCheckbox from '@components/ui/FormCheckbox';
 import FormInputColor from '@components/ui/FormInputColor';
 import { PencilSquareIcon, TrashIcon } from '@heroicons/react/24/outline';
@@ -87,8 +87,7 @@ const OptionsListItem: FC<Props> = ({ option }) => {
 										setColor({ color: event.target?.value, id: option.id })
 									)
 								}
-								dimension="custom"
-								className="h-[24px]"
+								dimension="small"
 							/>
 							<Button
 								icon={<TrashIcon />}

@@ -3,7 +3,9 @@ import CurrencyCalculatorInputs from '@components/features/CurrencyRates/Currenc
 import { useCurrencyCalculator } from '@components/features/CurrencyRates/CurrencyRateCard/useCurrencyCalculator';
 import { getCurrencySummary } from '@components/features/CurrencyRates/currencyRatesHelpers';
 import RateHistoryModal from '@components/features/CurrencyRates/RateHistoryModal';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import {
 	ArrowsRightLeftIcon,
 	CalculatorIcon,
@@ -59,52 +61,55 @@ const CurrencyRateCard = ({ code, summary }: CurrencyRateCardProps) => {
 	};
 
 	return (
-		<article className="relative space-y-3 rounded-2xl bg-pistachio p-5 text-green-dark shadow-xl dark:bg-zinc-500 dark:text-pistachio">
-			<div className="absolute right-16 top-3">
-				<Button
-					type="button"
-					size="small"
-					icon={<ChartBarIcon />}
-					aria-label={t('openHistory', { name: t(code) })}
-					aria-haspopup="dialog"
-					onClick={() => setIsHistoryOpen(true)}
-				/>
-			</div>
-			{code !== 'GOLD' && (
-				<div className="absolute right-3 top-3">
+		<CustomBox
+			className="space-y-3 rounded-2xl! text-green-dark dark:text-pistachio"
+			header={
+				<Header
+					as="h3"
+					title={
+						<>
+							{t(code)}
+							{code !== 'GOLD' && <> · {code}</>}
+						</>
+					}
+				>
 					<Button
 						type="button"
 						size="small"
-						icon={<CalculatorIcon />}
-						aria-label={t(
-							isCalculatorOpen ? 'closeCalculator' : 'openCalculator',
-							{
-								currency: code
-							}
-						)}
-						aria-expanded={isCalculatorOpen}
-						aria-controls={calculatorId}
-						onClick={handleToggleCalculator}
+						icon={<ChartBarIcon />}
+						aria-label={t('openHistory', { name: t(code) })}
+						aria-haspopup="dialog"
+						onClick={() => setIsHistoryOpen(true)}
 					/>
-				</div>
-			)}
-			{code === 'GOLD' && (
-				<div className="absolute right-3 top-3">
-					<Button
-						type="button"
-						size="small"
-						icon={<ArrowsRightLeftIcon />}
-						aria-label={t(
-							goldUnit === 'ounce' ? 'showGoldGram' : 'showGoldOunce'
-						)}
-						onClick={handleToggleGoldUnit}
-					/>
-				</div>
-			)}
-			<h3 className="pr-24 font-bold">
-				{t(code)}
-				{code !== 'GOLD' && <> · {code}</>}
-			</h3>
+					{code !== 'GOLD' ? (
+						<Button
+							type="button"
+							size="small"
+							icon={<CalculatorIcon />}
+							aria-label={t(
+								isCalculatorOpen ? 'closeCalculator' : 'openCalculator',
+								{
+									currency: code
+								}
+							)}
+							aria-expanded={isCalculatorOpen}
+							aria-controls={calculatorId}
+							onClick={handleToggleCalculator}
+						/>
+					) : (
+						<Button
+							type="button"
+							size="small"
+							icon={<ArrowsRightLeftIcon />}
+							aria-label={t(
+								goldUnit === 'ounce' ? 'showGoldGram' : 'showGoldOunce'
+							)}
+							onClick={handleToggleGoldUnit}
+						/>
+					)}
+				</Header>
+			}
+		>
 			{isCalculating ? (
 				<p
 					className="wrap-break-word text-2xl font-bold tabular-nums"
@@ -219,7 +224,7 @@ const CurrencyRateCard = ({ code, summary }: CurrencyRateCardProps) => {
 					onClose={() => setIsHistoryOpen(false)}
 				/>
 			)}
-		</article>
+		</CustomBox>
 	);
 };
 

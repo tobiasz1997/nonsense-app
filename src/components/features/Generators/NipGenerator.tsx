@@ -1,8 +1,8 @@
 import NipOptions from '@components/features/Generators/Filters/NipOptions';
-import Button from '@components/ui/Button';
-import CopyButton from '@components/ui/CopyButton';
+import { Button, CopyButton } from '@components/ui/Buttons';
 import CustomBox from '@components/ui/CustomBox';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
+import Header from '@components/ui/Header';
 import TypewriterText from '@components/ui/TypewriterText';
 import { useAppSelector } from '@store/store';
 import generateNip from '@utils/generators/nipGenerator';
@@ -25,7 +25,7 @@ const NipGenerator: FC = () => {
 	};
 
 	return (
-		<CustomBox title={t('generators.nipTitle')}>
+		<CustomBox header={<Header as="h2" title={t('generators.nipTitle')} />}>
 			<div className="grid gap-5 sm:grid-cols-2">
 				<p className="na-generate-result">
 					<TypewriterText text={value} />

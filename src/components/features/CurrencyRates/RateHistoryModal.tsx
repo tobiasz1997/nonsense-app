@@ -1,5 +1,6 @@
 import { CurrencyRate } from '@api/nbp.api';
 import RateHistoryChart from '@components/features/CurrencyRates/RateHistoryChart';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { useTranslations } from 'next-intl';
@@ -27,9 +28,7 @@ const RateHistoryModal = ({
 		<Modal>
 			<ModalBox onClose={onClose}>
 				<div className="mb-6 pr-8">
-					<h2 className="text-xl font-bold text-orange sm:text-3xl">
-						{t('historyTitle', { name })}
-					</h2>
+					<Header as="h2" title={t('historyTitle', { name })} />
 					<p className="mt-2 text-sm text-green-dark dark:text-pistachio">
 						{t('historyPeriod')} · {unit} · PLN
 					</p>

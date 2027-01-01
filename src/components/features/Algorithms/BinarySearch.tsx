@@ -4,6 +4,7 @@ import InstanceValue from '@components/features/Algorithms/Utils/InstanceValue';
 import OutputValue from '@components/features/Algorithms/Utils/OutputValue';
 import CustomBox from '@components/ui/CustomBox';
 import Divider from '@components/ui/Divider';
+import Header from '@components/ui/Header';
 import useStringHelpers from '@hooks/useStringHelpers';
 import { calculateBinarySearch } from '@utils/algorithmsFunctions';
 import { useTranslations } from 'next-intl';
@@ -26,7 +27,7 @@ const BinarySearch: FC = () => {
 	const { convertArrayToString } = useStringHelpers();
 
 	return (
-		<CustomBox title={t('binarySearch')}>
+		<CustomBox header={<Header as="h2" title={t('binarySearch')} />}>
 			<div className="grid gap-5 sm:grid-cols-2">
 				<code className="na-code">
 					<div className="na-comment">// {t('input')}</div>

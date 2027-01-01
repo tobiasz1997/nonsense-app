@@ -1,3 +1,4 @@
+import Header from '@components/ui/Header';
 import { AppPage } from '@interfaces/appPage';
 import { useTranslations } from 'next-intl';
 
@@ -6,9 +7,7 @@ const NotesPage: AppPage = () => {
 
 	return (
 		<div className="na-p-page space-y-5">
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				<h1 className="na-title">{t('title')}</h1>
-			</div>
+			<Header title={t('title')} />
 			<p>{t('empty')}</p>
 		</div>
 	);

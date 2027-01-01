@@ -1,4 +1,4 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import FormSelect from '@components/ui/FormSelect';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid';
 import { FC, useMemo } from 'react';
@@ -40,9 +40,8 @@ const Pagination: FC<PaginationProps> = ({
 							onClick={() => handlePageChange(page - 1)}
 							disabled={page === 1}
 							data-testid="left"
-						>
-							<ChevronLeftIcon className="h-5 w-5" />
-						</Button>
+							icon={<ChevronLeftIcon aria-hidden="true" />}
+						/>
 					</div>
 
 					<div className="w-20">
@@ -65,9 +64,8 @@ const Pagination: FC<PaginationProps> = ({
 							onClick={() => handlePageChange(page + 1)}
 							disabled={page === numberOfPages}
 							data-testid="right"
-						>
-							<ChevronRightIcon className="h-5 w-5" />
-						</Button>
+							icon={<ChevronRightIcon aria-hidden="true" />}
+						/>
 					</div>
 				</div>
 			)}

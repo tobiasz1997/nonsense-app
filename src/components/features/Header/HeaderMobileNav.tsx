@@ -1,7 +1,7 @@
 import HeaderNavLink from '@components/features/Header/HeaderNavLink';
 import LocalePanel from '@components/features/Header/LocalePanel';
 import ThemePanel from '@components/features/Header/ThemePanel';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import useActivePage from '@hooks/useActivePage';
 import usePortal from '@hooks/usePortal';

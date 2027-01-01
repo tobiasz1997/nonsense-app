@@ -1,5 +1,5 @@
 import OptionsListItem from '@components/features/PickerWheel/OptionListItem';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
 import ExpansionPanel from '@components/ui/ExpansionPanel';
 import {
 	ClipboardDocumentListIcon,

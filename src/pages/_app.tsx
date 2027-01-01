@@ -6,6 +6,7 @@ import SWRProvider from '@providers/SWRProvider';
 import ThemeProvider from '@providers/ThemeProvider';
 import store from '@store/store';
 import '@styles/globals.css';
+import 'leaflet/dist/leaflet.css';
 import { SessionProvider } from 'next-auth/react';
 import { Provider } from 'react-redux';
 

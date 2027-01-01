@@ -1,6 +1,8 @@
 import { API_URLS } from '@api/api-urls.const';
 import { getUsers } from '@api/users.api';
 import ApiUrlTooltip from '@components/features/ApiUrlTooltip';
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import Pagination from '@components/ui/Pagination';
 import useNumberHelper from '@hooks/useNumberHelper';
 import { AppPage } from '@interfaces/appPage';
@@ -34,9 +36,9 @@ const UsersPage: AppPage = () => {
 
 	return (
 		<div className="na-p-page space-y-5 relative">
-			<h1 className="na-title">{t('nav.users')}</h1>
+			<Header title={t('nav.users')} />
 
-			<section className="space-y-5 rounded-xl p-5 shadow-xl bg-pistachio dark:bg-zinc-500">
+			<CustomBox>
 				<table className="w-full rounded-xl border-2 border-orange">
 					<thead className="hidden md:table-header-group">
 						<tr className="w-full border-b border-orange text-left font-bold text-green-dark dark:text-pistachio">
@@ -106,7 +108,7 @@ const UsersPage: AppPage = () => {
 					page={usersData.page}
 					setPage={handleSetPage}
 				/>
-			</section>
+			</CustomBox>
 			<ApiUrlTooltip url={API_URLS.users} />
 		</div>
 	);

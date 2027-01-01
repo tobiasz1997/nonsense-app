@@ -1,55 +1,27 @@
-import FormErrorMessage from '@components/ui/FormErrorMessage';
+import FormInput from '@components/ui/FormInput';
 import cx from 'classnames';
-import {
-	forwardRef,
-	ForwardRefRenderFunction,
-	InputHTMLAttributes
-} from 'react';
+import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 
-export type InputProps = {
-	dimension?: sizeType;
-	className?: string;
-	error?: string;
-};
+export type FormInputColorProps = Omit<
+	ComponentPropsWithoutRef<typeof FormInput>,
+	'type' | 'label' | 'endAdornment'
+>;
 
-const FormInputColor: ForwardRefRenderFunction<
-	HTMLInputElement,
-	InputProps & InputHTMLAttributes<HTMLInputElement>
-> = (props, ref) => {
-	const sizes: Record<sizeType, string> = {
-		custom: '',
-		small: 'h-9',
-		default: 'h-12'
-	};
+const FormInputColor = forwardRef<HTMLInputElement, FormInputColorProps>(
+	({ className, dimension, ...props }, ref) => (
+		<FormInput
+			{...props}
+			ref={ref}
+			type="color"
+			dimension={dimension}
+			className={cx(
+				'block w-16! p-1! [&::-moz-color-swatch]:rounded [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0',
+				dimension === 'small' ? 'h-7' : 'h-10',
+				className
+			)}
+		/>
+	)
+);
 
-	return (
-		<div>
-			<label
-				className={cx(
-					'flex bg-white items-center overflow-hidden rounded border focus-within:ring-4 min-w-10',
-					props.disabled ? 'opacity-50' : '',
-					props.error
-						? 'border-red text-red focus-within:ring-red/10'
-						: 'border-green-dark text-green-dark focus-within:ring-yellow',
-					props.className
-				)}
-			>
-				<input
-					{...props}
-					ref={ref}
-					type="color"
-					className={cx(
-						'w-full border-none focus:outline-none focus:ring-0 disabled:opacity-50',
-						props.disabled ? 'cursor-not-allowed' : 'cursor-pointer',
-						sizes[props.dimension ?? 'default']
-					)}
-				/>
-			</label>
-			{props.error && <FormErrorMessage>{props.error}</FormErrorMessage>}
-		</div>
-	);
-};
-
-type sizeType = 'default' | 'small' | 'custom';
-
-export default forwardRef(FormInputColor);
+FormInputColor.displayName = 'FormInputColor';
+export default FormInputColor;

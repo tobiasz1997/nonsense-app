@@ -1,5 +1,6 @@
 import useGeneratePng from '@components/features/PickerWheel/useGeneratePng';
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { WheelOption } from '@interfaces/wheelOption';
@@ -23,9 +24,7 @@ const WinnerModal: FC<Props> = (props) => {
 	return (
 		<Modal>
 			<ModalBox onClose={() => dispatch(closeWinnerModal())}>
-				<h2 className="text-xl font-bold text-orange md:text-3xl">
-					{t('congratulations')}
-				</h2>
+				<Header as="h2" title={t('congratulations')} />
 				<p className="text-green-dark dark:text-yellow text-xl md:text-3xl mt-3 mb-5">
 					{t('winner')} <span className="font-bold">{props.winner.name}</span>
 					!!!

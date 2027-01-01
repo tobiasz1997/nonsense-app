@@ -36,5 +36,25 @@ export const appRoutes = {
 	notes: {
 		title: 'notes',
 		path: '/notes'
+	} as RouteType,
+	weather: {
+		title: 'weather',
+		path: '/weather'
+	} as RouteType,
+	finances: {
+		title: 'finances',
+		path: '/finances'
+	} as RouteType,
+	privacy: {
+		title: 'privacy',
+		path: '/privacy'
 	} as RouteType
+};
+
+export const financeRoutes = {
+	summary: appRoutes.finances.path,
+	add: '/finances/add',
+	history: '/finances/history',
+	recurring: '/finances/recurring',
+	settings: '/finances/settings'
 };

@@ -1,4 +1,5 @@
-import Button from '@components/ui/Button';
+import { Button } from '@components/ui/Buttons';
+import Header from '@components/ui/Header';
 import Modal from '@components/ui/Modal';
 import ModalBox from '@components/ui/ModalBox';
 import { useTranslations } from 'next-intl';
@@ -16,9 +17,7 @@ const ErrorModal: FC<Props> = (props) => {
 	return (
 		<Modal>
 			<ModalBox onClose={props.onClose}>
-				<h2 className="text-xl font-bold text-orange md:text-3xl">
-					{t('errorTitle')}
-				</h2>
+				<Header as="h2" title={t('errorTitle')} />
 				<p className="text-green-dark dark:text-yellow mt-3 mb-5">
 					{t('unexpectedError')}
 				</p>

@@ -1,13 +1,15 @@
+import CustomBox from '@components/ui/CustomBox';
+import Header from '@components/ui/Header';
 import { useThemeContext } from '@providers/ThemeProvider';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
-const WIDGET_SCRIPT_URL =
-	'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js';
+const WIDGET_URL =
+	'https://www.tradingview-widget.com/embed-widget/market-overview/';
 const SYMBOLS = {
 	global: [
-		{ s: 'NASDAQ:ANT', d: 'Anthropic' },
 		{ s: 'NASDAQ:NVDA', d: 'NVIDIA' },
+		{ s: 'NASDAQ:ANT', d: 'Anthropic' },
 		{ s: 'NASDAQ:MSFT', d: 'Microsoft' },
 		{ s: 'NASDAQ:META', d: 'Meta' },
 		{ s: 'NASDAQ:GOOGL', d: 'Alphabet (A)' }
@@ -34,10 +36,9 @@ const TradingViewSection = () => {
 	const t = useTranslations('tradingView');
 	const locale = useLocale();
 	const [frameState, setFrameState] = useState<{
-		document: string;
+		url: string;
 		status: 'ready' | 'error';
 	} | null>(null);
-	const frameRef = useRef<HTMLIFrameElement>(null);
 	const { theme } = useThemeContext();
 
 	const widgetLocale = locale === 'pl' ? 'pl' : 'en';
@@ -60,53 +61,17 @@ const TradingViewSection = () => {
 			{ title: etfTitle, symbols: SYMBOLS.etf },
 			{ title: wigTitle, symbols: SYMBOLS.wig }
 		]
-	}).replace(/</g, '\\u003c');
-	const frameDocument = `<!doctype html>
-<html lang="${widgetLocale}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>html,body{margin:0;width:100%;height:100%;background:transparent;color-scheme:${theme}}.tradingview-widget-container,.tradingview-widget-container__widget{width:100%;height:100%}</style>
-</head>
-<body>
-<div class="tradingview-widget-container">
-<div class="tradingview-widget-container__widget"></div>
-<script src="${WIDGET_SCRIPT_URL}" type="text/javascript" async onerror="parent.postMessage({type:'tradingview-embed-error'},'*')">${configuration}</script>
-</div>
-</body>
-</html>`;
-	const status =
-		frameState?.document === frameDocument ? frameState.status : 'loading';
-
-	useEffect(() => {
-		const handleMessage = (event: MessageEvent<unknown>) => {
-			if (event.source !== frameRef.current?.contentWindow) {
-				return;
-			}
-			const data = event.data;
-			if (
-				typeof data === 'object' &&
-				data !== null &&
-				'type' in data &&
-				data.type === 'tradingview-embed-error'
-			) {
-				setFrameState({ document: frameDocument, status: 'error' });
-			}
-		};
-
-		window.addEventListener('message', handleMessage);
-		return () => window.removeEventListener('message', handleMessage);
-	}, [frameDocument]);
+	});
+	const frameUrl = `${WIDGET_URL}?locale=${widgetLocale}#${encodeURIComponent(configuration)}`;
+	const status = frameState?.url === frameUrl ? frameState.status : 'loading';
 
 	return (
 		<section
 			className="w-full space-y-4 text-green-dark dark:text-pistachio"
 			aria-label={t('title')}
 		>
-			<h2 className="text-xl font-bold text-orange sm:text-3xl">
-				{t('title')}
-			</h2>
-			<div className="overflow-hidden rounded-2xl bg-pistachio p-3 shadow-xl dark:bg-zinc-800 sm:p-5">
+			<Header as="h2" title={t('title')} />
+			<CustomBox className="overflow-hidden rounded-2xl! max-sm:p-3 dark:bg-zinc-800!">
 				<div className="relative">
 					{status === 'loading' && (
 						<output className="absolute inset-0 flex items-center justify-center">
@@ -122,21 +87,19 @@ const TradingViewSection = () => {
 						</p>
 					)}
 					<iframe
-						key={frameDocument}
-						ref={frameRef}
+						key={frameUrl}
 						title={t('title')}
-						srcDoc={frameDocument}
+						sandbox="allow-scripts allow-same-origin"
+						referrerPolicy="no-referrer"
+						src={frameUrl}
 						onLoad={() =>
 							setFrameState((current) =>
-								current?.document === frameDocument &&
-								current.status === 'error'
+								current?.url === frameUrl && current.status === 'error'
 									? current
-									: { document: frameDocument, status: 'ready' }
+									: { url: frameUrl, status: 'ready' }
 							)
 						}
-						onError={() =>
-							setFrameState({ document: frameDocument, status: 'error' })
-						}
+						onError={() => setFrameState({ url: frameUrl, status: 'error' })}
 						className="block h-[550px] w-full border-0"
 					/>
 				</div>
@@ -150,7 +113,7 @@ const TradingViewSection = () => {
 						{t('attribution')}
 					</a>
 				</div>
-			</div>
+			</CustomBox>
 		</section>
 	);
 };

@@ -1,4 +1,5 @@
 import TodoList from '@components/features/Todo/TodoList';
+import Header from '@components/ui/Header';
 import { useLocalStorageHydration } from '@hooks/useLocalStorageHydration';
 import { AppPage } from '@interfaces/appPage';
 import { TaskType } from '@interfaces/taskType';
@@ -12,7 +13,7 @@ const TasksPage: AppPage = () => {
 
 	return (
 		<div className="na-p-page space-y-5">
-			<h1 className="na-title">{t('listTitle')}</h1>
+			<Header title={t('listTitle')} />
 
 			{/*TODO: fix/replace api*/}
 			{/*<section className="mx-auto max-w-(--breakpoint-md)">*/}
