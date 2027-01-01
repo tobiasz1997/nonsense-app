@@ -15,9 +15,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Use Node.js from .nvmrc
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
       - name: Run npm Install
@@ -32,6 +34,21 @@ jobs:
         run: npm run test:run
       - name: Build application
         run: npm run build
+      - name: Prepare deployment package
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cp -r public .next/standalone/
+          cp -r .next/static .next/standalone/.next/
+          cd .next/standalone
+          zip -qr -y "${RUNNER_TEMP}/nonsense-app.zip" . -x '.env*' '*/.env*'
+      - name: Upload deployment package
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nonsense-app
+          path: ${{ runner.temp }}/nonsense-app.zip
+          retention-days: 7
+          if-no-files-found: error
 
   tag:
     needs: build
@@ -44,11 +61,11 @@ jobs:
       cancel-in-progress: false
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
       - name: Use Node.js from .nvmrc
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
       - name: Create version tag if missing
@@ -73,3 +90,40 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git tag -a "$tag" -m "Release $tag"
           git push origin "refs/tags/$tag"
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'tobiasz1997/nonsense-app'
+    runs-on: ubuntu-latest
+    environment:
+      name: Production
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: production-deployment
+      cancel-in-progress: false
+    env:
+      AZURE_APP_NAME: ${{ secrets.AZURE_APP_NAME }}
+      AZURE_RESOURCE_GROUP: ${{ secrets.AZURE_RESOURCE_GROUP }}
+      AZURE_CORE_OUTPUT: none
+
+    steps:
+      - name: Download deployment package
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: nonsense-app
+          path: ${{ runner.temp }}/deployment
+      - name: Sign in to Azure
+        uses: azure/login@0b5fcfd0afd8874abd25f86809aa5dbe4bc6e4fe # v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Configure application startup
+        run: |
+          az webapp config appsettings set --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_APP_NAME" --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false HOSTNAME=0.0.0.0 --output none --only-show-errors
+          az webapp config set --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_APP_NAME" --startup-file "node server.js" --output none --only-show-errors
+      - name: Deploy to Azure
+        run: |
+          az webapp deploy --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_APP_NAME" --src-path "${RUNNER_TEMP}/deployment/nonsense-app.zip" --type zip --clean true --restart true --output none --only-show-errors
